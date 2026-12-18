@@ -2930,36 +2930,51 @@
           this.master.gain.value = 0.0001;
           this.master.connect(this.ctx.destination);
 
-          const melody=[7,2,4,5,7,2,4,5,7,9,7,5,4,0,2,-1,4,5,4,0,2,4,2,0,-2,-1,7,2,4,5,7,9,7,5,4,0,2,-1];
-          const beat=.68;
-          let cursor=0, next=this.ctx.currentTime+.2;
-          const note=(semitone,t,duration,volume)=>{
-            const f=523.251*Math.pow(2,semitone/12);
-            for(const [ratio,strength] of [[1,1],[2,.20],[3,.035]]) {
-              const osc=this.ctx.createOscillator(),env=this.ctx.createGain();
-              osc.type='sine';osc.frequency.value=f*ratio;
-              env.gain.setValueAtTime(.00001,t);
-              env.gain.linearRampToValueAtTime(volume*strength,t+.008);
-              env.gain.exponentialRampToValueAtTime(.00001,t+duration);
-              osc.connect(env);env.connect(this.master);
-              osc.start(t);osc.stop(t+duration+.03);
+          // Classic Silent Night (平安夜) pure crystalline Swiss music-box melody (zero low-frequency hum/drone!)
+          const melody = [
+            [7, 1.5], [9, 0.5], [7, 1.0], [4, 3.0],
+            [7, 1.5], [9, 0.5], [7, 1.0], [4, 3.0],
+            [14, 2.0], [14, 1.0], [11, 3.0],
+            [12, 2.0], [12, 1.0], [7, 3.0],
+            [9, 2.0], [9, 1.0], [12, 1.5], [11, 0.5], [9, 1.0],
+            [7, 1.5], [9, 0.5], [7, 1.0], [4, 3.0],
+            [14, 2.0], [14, 1.0], [17, 1.5], [14, 0.5], [11, 1.0],
+            [12, 3.0], [16, 3.0],
+            [12, 1.0], [7, 1.0], [4, 1.0], [7, 1.5], [5, 0.5], [2, 1.0], [0, 4.0]
+          ];
+          const beat = 0.52;
+          let cursor = 0, next = this.ctx.currentTime + 0.25;
+          const note = (semitone, t, duration, volume) => {
+            const f = 523.251 * Math.pow(2, semitone / 12);
+            for (const [ratio, strength, decayMul] of [[1, 1.0, 1.0], [2, 0.24, 0.65], [3, 0.05, 0.35]]) {
+              const osc = this.ctx.createOscillator(), env = this.ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.value = f * ratio;
+              const d = Math.max(0.25, duration * decayMul);
+              env.gain.setValueAtTime(0.00001, t);
+              env.gain.linearRampToValueAtTime(volume * strength, t + 0.006);
+              env.gain.exponentialRampToValueAtTime(0.00001, t + d);
+              osc.connect(env);
+              env.connect(this.master);
+              osc.start(t);
+              osc.stop(t + d + 0.04);
             }
           };
-          this.musicTimer=setInterval(()=>{
-            if(!this.enabled||document.hidden||this.ctx.state!=='running') {
-              next=this.ctx.currentTime+.15;return;
+          this.musicTimer = setInterval(() => {
+            if (!this.enabled || document.hidden || this.ctx.state !== 'running') {
+              next = this.ctx.currentTime + 0.2;
+              return;
             }
-            const now=this.ctx.currentTime;
-            if(next<now)next=now+.08;
-            while(next<now+.18) {
-              const step=cursor%48;
-              if(step<melody.length) {
-                note(melody[step],next,1.8,.15);
-                if(step%4===0)note([-12,-17,-19,-12][Math.floor(step/4)%4],next,2.1,.055);
-              }
-              cursor++;next+=beat;
+            const now = this.ctx.currentTime;
+            if (next < now) next = now + 0.1;
+            while (next < now + 0.22) {
+              const [semi, beats] = melody[cursor % melody.length];
+              const dur = Math.min(2.2, beats * beat * 1.15);
+              note(semi, next, dur, 0.13);
+              cursor++;
+              next += beats * beat;
             }
-          },80);
+          }, 80);
         }
 
         fadeMaster(target, duration) {
@@ -5276,7 +5291,7 @@
 
         receivedWishes.unshift(record);
         if (receivedWishes.length > 1000) receivedWishes.length = 1000;
-        if (!item.sealed) saveInboxCache();
+        saveInboxCache();
         renderInboxList();
         rebuildWishConstellation();
 
@@ -5296,7 +5311,7 @@
         unreadBadge.classList.toggle('visible', relayState.unreadCount > 0);
       }
 
-      const MAIL_API='https://tgc-wish-inbox-7h5c.tgc666y.chatgpt.site/v1/';
+      const MAIL_RELAY_BASE='https://ntfy.sh/solstice-sealed-v1-';
       const TREE_OWNER={"pub":"BKtHIC_OqleeO49T-yJPN3S4e-Ed_Ej61CMkes9cjip7mWa2KhF0IF5dKLoZKNB0TtxeoozJ3VLll3Xvo9bFoQU","box":"jqfoGm0oKsD7rZaLyWc4Dd7KZtXgwSE4Ex-zyNt08UA"};
       const MAIL_KEY='christmas-gift.mail-key.v1';
       const byId=id=>document.getElementById(id);
@@ -5313,17 +5328,50 @@
       function privateLink(account) {
         return new URL('index.html',location.href).href+'?host=1#inbox='+encodePayload(account.secret);
       }
+      function mailTopicUrl(box) {
+        return MAIL_RELAY_BASE + String(box || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32);
+      }
       async function postMail(path, data) {
         const ctrl=new AbortController();
         const timeout=setTimeout(()=>ctrl.abort(),12000);
         try {
-          const r=await fetch(MAIL_API+path,{method:'POST',mode:'cors',credentials:'omit',
-            referrerPolicy:'no-referrer',signal:ctrl.signal,keepalive:path==='drop',
-            headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data)});
-          if(!r.ok) throw Error(String(r.status));
-          const result=await r.json();
-          if(result.ok!==true) throw Error('no receipt');
-          return result;
+          if (path==='drop') {
+            const r=await fetch(mailTopicUrl(data.box),{
+              method:'POST',mode:'cors',credentials:'omit',
+              referrerPolicy:'no-referrer',signal:ctrl.signal,keepalive:true,
+              body:JSON.stringify(data)
+            });
+            if(!r.ok) throw Error(String(r.status));
+            return {ok:true,id:data.id};
+          }
+          if (path==='read') {
+            const r=await fetch(mailTopicUrl(data.box)+'/json?poll=1&since=all',{
+              method:'GET',mode:'cors',credentials:'omit',
+              referrerPolicy:'no-referrer',signal:ctrl.signal,cache:'no-store'
+            });
+            if(!r.ok) throw Error(String(r.status));
+            const text=await r.text();
+            const rows=[];
+            let seq=0;
+            for (const line of text.split('\n')) {
+              const clean=line.trim();
+              if (!clean) continue;
+              try {
+                const evt=JSON.parse(clean);
+                if (evt && evt.event==='message' && evt.message) {
+                  const env=JSON.parse(evt.message);
+                  if (env && env.id && env.epk && env.iv && env.ct) {
+                    seq++;
+                    if (seq > (data.after || 0)) {
+                      rows.push({seq,id:env.id,epk:env.epk,iv:env.iv,ct:env.ct,received:(evt.time||Math.floor(Date.now()/1000))*1000});
+                    }
+                  }
+                }
+              } catch (_) {}
+            }
+            return {ok:true,rows,more:false};
+          }
+          throw Error('unknown path');
         } finally { clearTimeout(timeout); }
       }
       function openMailbox() {
