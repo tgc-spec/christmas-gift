@@ -5311,6 +5311,7 @@
         unreadBadge.classList.toggle('visible', relayState.unreadCount > 0);
       }
 
+      const RELAY_CN_URL='https://1416489071-b3ctjwytqz.ap-guangzhou.tencentscf.com';
       const SB_URL='https://zwukqnfnozyxemnmlpue.supabase.co/rest/v1/sealed_wishes';
       const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3dWtxbmZub3p5eGVtbm1scHVlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1NzI2MDksImV4cCI6MjExMzE0ODYwOX0.wH8TIJNoh3ADJWzVZYlbUiWrJ1cP0f5oIgLyTc-HLIs';
       const TREE_OWNER={"pub":"BKtHIC_OqleeO49T-yJPN3S4e-Ed_Ej61CMkes9cjip7mWa2KhF0IF5dKLoZKNB0TtxeoozJ3VLll3Xvo9bFoQU","box":"jqfoGm0oKsD7rZaLyWc4Dd7KZtXgwSE4Ex-zyNt08UA"};
@@ -5334,6 +5335,23 @@
         const timeout=setTimeout(()=>ctrl.abort(),12000);
         try {
           if (path==='drop') {
+            const payload=JSON.stringify({
+              box:data.box,
+              id:data.id,
+              epk:data.epk,
+              iv:data.iv,
+              ct:data.ct,
+              received:Date.now()
+            });
+            try {
+              const r=await fetch(RELAY_CN_URL,{
+                method:'POST',mode:'cors',credentials:'omit',
+                referrerPolicy:'no-referrer',signal:ctrl.signal,keepalive:true,
+                headers:{'Content-Type':'application/json'},
+                body:payload
+              });
+              if(r.ok) return {ok:true,id:data.id};
+            } catch (_) {}
             const r=await fetch(SB_URL,{
               method:'POST',mode:'cors',credentials:'omit',
               referrerPolicy:'no-referrer',signal:ctrl.signal,keepalive:true,
@@ -5343,20 +5361,23 @@
                 'Content-Type':'application/json',
                 'Prefer':'resolution=ignore-duplicates,return=minimal'
               },
-              body:JSON.stringify({
-                box:data.box,
-                id:data.id,
-                epk:data.epk,
-                iv:data.iv,
-                ct:data.ct,
-                received:Date.now()
-              })
+              body:payload
             });
             if(!r.ok) throw Error(String(r.status));
             return {ok:true,id:data.id};
           }
           if (path==='read') {
             const after=Number(data.after||0);
+            try {
+              const r=await fetch(RELAY_CN_URL+'?box='+encodeURIComponent(data.box)+'&after='+after,{
+                method:'GET',mode:'cors',credentials:'omit',
+                referrerPolicy:'no-referrer',signal:ctrl.signal,cache:'no-store'
+              });
+              if(r.ok) {
+                const rows=await r.json();
+                return {ok:true,rows:Array.isArray(rows)?rows:[],more:Array.isArray(rows)&&rows.length>=200};
+              }
+            } catch (_) {}
             const qs='?box=eq.'+encodeURIComponent(data.box)+'&seq=gt.'+after+'&order=seq.asc&limit=200';
             const r=await fetch(SB_URL+qs,{
               method:'GET',mode:'cors',credentials:'omit',
