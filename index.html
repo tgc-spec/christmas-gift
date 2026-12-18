@@ -2930,20 +2930,36 @@
           this.master.gain.value = 0.0001;
           this.master.connect(this.ctx.destination);
 
-          [146.83, 220.0, 293.66].forEach((f, idx) => {
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            const filter = this.ctx.createBiquadFilter();
-            osc.type = idx === 0 ? 'sine' : 'triangle';
-            osc.frequency.value = f;
-            filter.type = 'lowpass';
-            filter.frequency.value = 420;
-            gain.gain.value = idx === 0 ? 0.07 : 0.025;
-            osc.connect(filter);
-            filter.connect(gain);
-            gain.connect(this.master);
-            osc.start();
-          });
+          const melody=[7,2,4,5,7,2,4,5,7,9,7,5,4,0,2,-1,4,5,4,0,2,4,2,0,-2,-1,7,2,4,5,7,9,7,5,4,0,2,-1];
+          const beat=.68;
+          let cursor=0, next=this.ctx.currentTime+.2;
+          const note=(semitone,t,duration,volume)=>{
+            const f=523.251*Math.pow(2,semitone/12);
+            for(const [ratio,strength] of [[1,1],[2,.20],[3,.035]]) {
+              const osc=this.ctx.createOscillator(),env=this.ctx.createGain();
+              osc.type='sine';osc.frequency.value=f*ratio;
+              env.gain.setValueAtTime(.00001,t);
+              env.gain.linearRampToValueAtTime(volume*strength,t+.008);
+              env.gain.exponentialRampToValueAtTime(.00001,t+duration);
+              osc.connect(env);env.connect(this.master);
+              osc.start(t);osc.stop(t+duration+.03);
+            }
+          };
+          this.musicTimer=setInterval(()=>{
+            if(!this.enabled||document.hidden||this.ctx.state!=='running') {
+              next=this.ctx.currentTime+.15;return;
+            }
+            const now=this.ctx.currentTime;
+            if(next<now)next=now+.08;
+            while(next<now+.18) {
+              const step=cursor%48;
+              if(step<melody.length) {
+                note(melody[step],next,1.8,.15);
+                if(step%4===0)note([-12,-17,-19,-12][Math.floor(step/4)%4],next,2.1,.055);
+              }
+              cursor++;next+=beat;
+            }
+          },80);
         }
 
         fadeMaster(target, duration) {
