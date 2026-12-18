@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#040a0e" />
@@ -2015,10 +2015,189 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
+    /* Inbox and explicit delivery feedback, in the original tree controls. */
+    [hidden] { display:none !important }
+    .mail-note { display:none; align-items:center; gap:6px 12px; justify-content:center; flex-wrap:wrap; color:var(--ivory); font-size:14px; line-height:1.5; text-shadow:0 1px 4px #040a0e; }
+    body[data-wishing="true"] .mail-note {display:flex}
+    #recover-wish { color:var(--gold-bright); background:#0a141c; border:1px solid var(--border-hairline); padding:6px 10px; max-width:155px; font:inherit; border-radius:6px; text-overflow:ellipsis; cursor:pointer; }
+    #mail-receipt { display:flex; align-items:center; text-align:center; gap:12px; color:#f8e2b5; font:15px/1.5 var(--font-serif); padding:7px 15px; max-width:100%; background:rgba(9,10,26,.86); border-radius:18px; }
+    #mail-receipt[data-state=warn], #channel-status-line[data-state=warn] {color:#ffcebc}
+    #retry-send { padding:4px 11px; min-height:34px; font-size:14px; color:#ffebbf; border:1px solid var(--border-strong); background:transparent; border-radius:18px; white-space:nowrap; cursor:pointer; }
+    #channel-status-line {font-size:15px;font-weight:500;color:var(--gold-bright)}
+    #channel-sub-line {margin-top:4px;font-size:14px;line-height:1.65;color:#c4d0d6;overflow-wrap:anywhere}
+    #btn-sync-inbox {font-size:14px; min-height:38px;}
+    #btn-sync-inbox:disabled {opacity:.62; cursor:progress}
+    #panel-inbox .empty-note {border:none; padding:6px 0; font-size:14px;color:#c4d0d6}
+    #panel-inbox .keepsake-sender {overflow-wrap:anywhere;max-width:52%;font-size:14px}
+    #panel-inbox .keepsake-head {flex-wrap:wrap}
+    #panel-inbox .keepsake-text {font-size:16px}
+    #panel-inbox .drawer-section-title {font-size:14px; margin-bottom:0}
+    #panel-studio .field-help {font-size:13px; line-height:1.65}
+    #panel-studio .field-label, #panel-studio .cosmos-btn, .drawer-tab {font-size:14px}
+    #panel-studio .cosmos-btn {min-height:40px;letter-spacing:0}
+    #panel-studio .share-url-preview {font-size:12px;line-height:1.6}
+    #btn-generate-gift {width:100%; justify-content:center}
+    #btn-generate-gift:disabled {opacity:.64;cursor:wait}
+    #panel-studio .gift-actions {display:flex;flex-wrap:wrap;gap:8px}
+    #panel-studio .offline-actions {display:flex;gap:8px;flex-wrap:wrap}
+    #panel-studio .offline-actions .cosmos-btn {flex:1;padding:0 9px;font-size:13px}
+    #panel-studio .field-input::placeholder,#panel-studio textarea::placeholder,.wish-input::placeholder,.sender-input::placeholder {color:#b7c2c9}
+    #panel-studio .field-input,#panel-studio textarea {font-size:16px}
+    #panel-studio input[type=checkbox] {width:18px;height:18px;accent-color:var(--gold)}
+    #host-drawer .cosmos-btn {justify-content:center}
+    #backup-inbox {cursor:pointer;font-size:13px;color:var(--gold);background:none; border:0; padding:8px 0;text-align:left;}
+    #backup-inbox:hover {text-decoration:underline}
+    #mail-storage-warning {color:#ffcebc;font-size:14px;line-height:1.6}
+    #channel-status-line[data-state=ok]::before {content:"";display:inline-block;width:7px;height:7px;background:#97e4be;margin-right:8px;border-radius:50%;vertical-align:2px}
+    #btn-copy-reply { display:none; }
+    body[data-manual-reply=true] #btn-copy-reply {display:inline-flex}
+    #gift-subline {overflow:hidden;text-overflow:ellipsis;max-width:100%;min-width:0}
+    .brand-mark {overflow:hidden}
+    .gift-subline {text-transform:none}
+    body[data-mode=host] .brand-meta {overflow:hidden}
+    .wish-form .wish-submit {flex-shrink:0}
+    .cosmos-dock:not(:focus-within) {max-height:86dvh}
+    button:focus-visible, select:focus-visible {outline:2px solid var(--gold); outline-offset:3px}
+    .toast {white-space:normal;overflow-wrap:anywhere;line-height:1.6;text-align:center;border-radius:16px;width:max-content}
+    #host-drawer,#archive-drawer {padding-top:max(18px, env(safe-area-inset-top));padding-bottom:max(18px, env(safe-area-inset-bottom))}
+    @media(max-width:1040px) {
+      body[data-mode=host] .brand-meta {display:none}
+      body[data-mode=host] .brand-title {white-space:nowrap}
+    }
+    @media(max-width:780px) {
+      body[data-mode=host] .top-bar {align-items:flex-start;flex-direction:column;gap:10px}
+      body[data-mode=host] .controls-cluster {align-self:flex-end;flex-wrap:wrap;gap:6px;max-width:100%}
+      body[data-mode=host] .controls-cluster .icon-btn {height:40px}
+      body[data-mode=host] .realm-btn {padding:5px 9px}
+      body[data-mode=host] .controls-cluster .icon-btn.accent-gold .btn-label {display:none}
+      body[data-mode=host] .palette-group {height:36px;padding:3px 8px;gap:6px}
+      body[data-mode=host] .controls-cluster .swatch-btn {height:17px;width:17px}
+      body[data-mode=host] .brand-meta, body[data-mode=host] .gesture-hint {display:none}
+      body[data-mode=host] .brand-mark {position:absolute;top:max(21px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left))}
+      body[data-mode=host] .controls-cluster .realm-switcher {margin-right:auto}
+      body[data-mode=host] .controls-cluster {width:100%;padding-left:120px}
+      body[data-mode=gift] .gift-subline {letter-spacing:.04em;font-size:11px;padding-left:0}
+      .mail-note {font-size:13px;text-align:center}
+      .wish-form {gap:6px}
+      .sender-input {font-size:16px}
+      .cosmos-btn {min-height:40px;padding:0 10px}
+    }
+    @media(max-width:600px) {
+      body[data-mode=host] .controls-cluster {padding-left:0}
+      body[data-mode=host] .brand-mark {position:static;max-width:100%;}
+      body[data-mode=host] .realm-switcher {max-width:100%}
+      body[data-mode=host] .top-bar {gap:8px}
+      body[data-mode=host] .realm-btn span {display:none}
+      body[data-mode=host] .realm-btn {justify-content:center;min-width:36px}
+      body[data-mode=host] .controls-cluster {gap:4px}
+      body[data-mode=host] .controls-cluster .icon-btn {padding:0 9px}
+      body[data-mode=gift][data-has-wished=true] .revisit-cosmos-btn {font-size:12px;letter-spacing:0;padding:0 10px}
+      .side-drawer {width:min(100vw,460px);padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+      .drawer-tab {font-size:13px;padding:10px 3px}
+      .drawer-header {padding-bottom:12px;margin-bottom:12px}
+      .drawer-title {font-size:18px}
+      .channel-status {gap:7px;padding:12px}
+      #channel-status-line {font-size:14px}
+      .cosmos-actions {gap:7px;max-width:100%}
+      .cosmos-actions .cosmos-btn {font-size:13px;padding:0 11px;gap:6px;letter-spacing:.035em}
+      .wish-form .wish-submit {padding:0 12px;letter-spacing:.025em}
+      .wish-input::placeholder {font-size:14px;letter-spacing:0}
+      .wish-form .sender-input {width:52px;padding:0 5px}
+      .active-wish-text {min-width:0}
+      .active-wish-tag {flex-shrink:1;max-width:42%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+    }
+    @media(max-width:355px) {
+      .wish-form .wish-submit svg,.cosmos-actions .cosmos-btn svg {display:none}
+      .wish-form .wish-submit {padding:0 10px}
+      body[data-mode=host] .palette-group {padding:2px 5px;gap:4px}
+      body[data-mode=host] .controls-cluster .icon-btn {min-width:34px}
+      body[data-mode=gift][data-has-wished=true] .revisit-cosmos-btn span {display:none}
+      .drawer-tab {font-size:12px}
+      #host-drawer {padding-inline:12px}
+      #panel-studio .cosmos-btn {font-size:13px}
+    }
+    @media(max-height:520px) {
+      .cosmos-dock {gap:6px;bottom:max(6px,env(safe-area-inset-bottom))}
+      .cosmos-actions .cosmos-btn {height:34px;min-height:34px;font-size:12px}
+      .apple-vessel svg,.apple-vessel .apple-vessel-art {display:none}
+      body[data-wishing=true] .apple-vessel {display:none}
+      body[data-wishing=true] .top-bar {visibility:hidden}
+      .cosmos-dock .gesture-hint {display:none}
+      #mail-receipt {padding:4px 13px;font-size:14px}
+    }
+    .portal-banner {transition:none;top:18%;width:min(88vw,640px);will-change:opacity,transform}
+    .portal-banner-title {font-size:clamp(18px,2.4vw,28px);text-shadow:0 2px 12px #050814,0 0 32px #050814;letter-spacing:.12em;text-wrap:balance}
+    .portal-banner-sub:empty,.mail-note:has(select[hidden]) {display:none!important}
+    .apple-vessel-caption {font-size:14px;text-align:center;line-height:1.6;color:#f8e2b5;text-shadow:0 2px 6px #06090b}
+    .wish-form {background:linear-gradient(transparent,rgba(3,8,14,.88))}
+    .treasure-slot.is-apple {background:rgba(148,29,41,.6);border-color:#e5a48e;color:#ffcdb2}
+    @media(max-width:600px) {.treasure-slot.is-apple{width:35px;height:35px}.treasure-slot.is-apple svg{width:17px;height:17px}}
+    .postcard-studio{width:min(820px,100%);gap:18px;}
+    .postcard-header{padding:0 4px;}
+    .postcard-stage{gap:36px;flex-wrap:nowrap}
+    .postcard-preview-frame {height:min(70dvh,588px,52vw);border-radius:5px}
+    .postcard-save-img[src]{opacity:1}
+    .postcard-save-img:not([src]){visibility:hidden}
+    .postcard-controls{position:relative}
+    .postcard-controls{gap:13px;min-width:292px}
+    .postcard-heading-en{letter-spacing:.2em}
+    .postcard-heading-zh{letter-spacing:.08em}
+    .postcard-style-btn{gap:12px;padding:10px 14px}
+    .postcard-style-name{letter-spacing:.04em;font-size:15px;}
+    .postcard-style-desc{font-size:12px;line-height:1.4}
+    .postcard-gallery[data-edition=illustrated] .postcard-swatch{width:60px;height:40px;border-radius:3px;border:none}
+    .postcard-gallery[data-edition=illustrated] .postcard-style-btn{flex-direction:row-reverse;justify-content:flex-end}
+    .editions{display:flex;align-items:center;padding:3px;background:rgba(1,4,8,.65);border:1px solid var(--border-hairline);border-radius:10px;gap:2px;}
+    .editions button,#retry-card{border:none;border-radius:7px;background:none;color:#ebe6db;font:15px var(--font-serif);min-height:40px;letter-spacing:.06em;cursor:pointer}
+    .editions button{flex:1}
+    .editions button[aria-pressed=true],#retry-card{background:#ebd2a2;color:#241b0f}
+    .postcard-shuffle-btn{font-size:14px;min-height:34px}
+    #preview-status{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0e1822;color:#f4dcb0;font:16px var(--font-serif)}
+    #retry-card{padding:6px 14px}
+    #btn-download-postcard:disabled{opacity:.6;cursor:wait}
+    .postcard-gallery{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+    .postcard-studio{max-height:none;margin:auto}
+    .postcard-gallery:not(.open){visibility:hidden;transition:opacity .32s,visibility 0s linear .32s}
+    .postcard-gallery.open{visibility:visible}
+    @media(min-width:761px) and (max-height:715px) {
+     .postcard-style-btn{padding:6px 12px}.postcard-controls,.postcard-studio{gap:8px}.postcard-gallery{padding:12px}
+    }
+    @media(max-width:760px) {
+     .postcard-gallery{padding:max(10px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom))}
+     .postcard-stage{flex-direction:column;flex-wrap:nowrap;gap:12px;}
+     .postcard-studio{gap:10px;width:min(460px,100%)}
+     .postcard-controls{gap:7px;max-width:100%;min-width:0;width:100%}
+     .postcard-preview-frame{height:min(55dvh,calc(100dvh - 357px),111vw,524px);min-height:234px;max-width:84vw;box-shadow:0 9px 34px #0006}
+     .postcard-style-btn{padding:7px 10px;gap:7px}
+     .postcard-style-name{font-size:13px}
+     .postcard-style-list{scroll-snap-type:x proximity;gap:7px;padding-bottom:1px}
+     .postcard-style-btn{scroll-snap-align:center;min-height:43px}
+     .postcard-gallery[data-edition=illustrated] .postcard-swatch{width:40px;height:27px}
+     .postcard-heading-en{display:none}.postcard-heading-zh{font-size:18px}
+     .postcard-mobile-tip{font-size:12px;letter-spacing:0}
+     .postcard-blessing-row{font-size:13px}
+     .editions button{min-height:37px;font-size:14px}
+     #btn-download-postcard{font-size:14px}
+    }
+    @media(max-width:932px) and (max-height:500px) and (orientation:landscape) {
+     .postcard-stage{flex-direction:row;gap:22px}.postcard-studio{width:min(740px,100%)}.postcard-preview-frame{height:75dvh;max-width:44vw;min-height:200px}
+     .postcard-style-desc,.postcard-heading-en{display:none}
+     .postcard-style-list{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+     .postcard-style-btn{width:auto;flex:0 0 auto}
+     .postcard-controls{min-width:0;width:45vw;gap:6px}
+    }
+    @media(max-width:760px), (max-width:932px) and (max-height:500px) and (orientation:landscape) {
+      .postcard-gallery[data-edition=illustrated] .postcard-style-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+      .postcard-gallery[data-edition=illustrated] .postcard-style-btn{flex-direction:column-reverse;padding:3px;gap:4px;align-items:center;border-radius:6px}
+      .postcard-gallery[data-edition=illustrated] .postcard-swatch{width:min(100%,64px);height:auto;aspect-ratio:1.5}
+      .postcard-gallery[data-edition=illustrated] .postcard-style-name{font-size:clamp(11px,3.3vw,13px);letter-spacing:0;line-height:1.4}
+      .postcard-gallery[data-edition=illustrated] .postcard-style-btn.locked{opacity:.63}
+    }
   </style>
 </head>
 <body data-mode="gift" data-story="intro" data-realm="tree" data-palette="fir" data-warping="false" data-wishing="false" data-has-wished="false">
   <!-- Optional pre-packed gift payload injected when exporting a standalone gift HTML for friends -->
+  <script id="book-art" type="application/json">{"woodland":"./cards/woodland.webp","whale":"./cards/whale.webp"}</script>
   <script id="prepacked-gift-data" type="application/json">{"toName":"","fromName":"一直惦记你的老朋友","title":"送你一棵藏着秘密的冬夜圣诞树","greeting":"平安夜又下雪了。平时很少一本正经地对你说谢谢，只好把这一年没说出口的偏爱、一颗装满祝愿的红宝石平安果，和几张手绘明信片，统统藏进了这棵圣诞树的枝叶里。愿你在寒冬里永远有热茶、有归处、有人毫无保留地偏爱你。","palette":"fir","cloudTopic":"","webhookUrl":"","giftId":"solstice-v5","offline":false}</script>
   <div id="stage">
     <div class="aurora-veil" aria-hidden="true"></div>
@@ -2211,7 +2390,7 @@
           <label for="sender-input" class="sr-only">落款（可选）</label>
           <input id="sender-input" class="sender-input" type="text" maxlength="14" autocomplete="off" placeholder="落款" />
           <label for="wish-input" class="sr-only">把心愿装入平安果</label>
-          <input id="wish-input" class="wish-input" type="text" maxlength="68" autocomplete="off" placeholder="写下想装进平安果的心愿，点亮另一重祝愿星海……" aria-describedby="wish-error" />
+          <input id="wish-input" class="wish-input" type="text" maxlength="68" autocomplete="off" placeholder="写下你的心愿…" aria-describedby="wish-error" />
           <button type="submit" id="wish-submit-btn" class="wish-submit">
             <span>封入平安果</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2225,6 +2404,9 @@
             </svg>
           </button>
         </form>
+        <div class="mail-note">
+          <select id="recover-wish" aria-label="找回本机心愿，核对后再寄出" hidden></select>
+        </div>
         <div id="wish-error" class="wish-error" role="alert">请先写下一句心愿，装进这颗平安果里</div>
         <p id="tree-gesture-hint" class="gesture-hint">星主模式 · 拖拽 360° 观赏圣树 · 点击右上角「定制赠礼 / 收愿」打包送给朋友</p>
       </section>
@@ -2240,6 +2422,10 @@
     <div id="active-wish-pill" class="active-wish-pill">
       <span id="active-wish-tag" class="active-wish-tag">主愿恒星</span>
       <span id="active-wish-text" class="active-wish-text">愿今冬所有温柔与奇迹，都不期而遇</span>
+    </div>
+    <div id="mail-receipt" role="status" aria-live="polite" hidden>
+      <span id="receipt-text"></span>
+      <button type="button" id="retry-send" hidden>重新寄出</button>
     </div>
     <div class="cosmos-actions">
       <button type="button" id="btn-blessing-shower" class="cosmos-btn primary">
@@ -2270,7 +2456,7 @@
           <polyline points="16 6 12 2 8 6" />
           <line x1="12" y1="2" x2="12" y2="15" />
         </svg>
-        <span>寄回星愿</span>
+        <span>复制回信</span>
       </button>
       <button type="button" id="btn-return-tree" class="cosmos-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2291,7 +2477,7 @@
       <div class="postcard-header">
         <div class="postcard-heading">
           <span class="postcard-heading-en">WINTER POSTCARD COLLECTION</span>
-          <h2 id="postcard-gallery-title" class="postcard-heading-zh">冬夜圣诞明信片 · 典藏 5 款</h2>
+          <h2 id="postcard-gallery-title" class="postcard-heading-zh">冬夜圣诞明信片</h2>
         </div>
         <button type="button" id="btn-close-postcards" class="focus-card-close" aria-label="关闭明信片画廊">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
@@ -2302,11 +2488,16 @@
 
       <div class="postcard-stage">
         <div class="postcard-preview-frame">
-          <canvas id="postcard-preview-canvas" width="900" height="1200"></canvas>
+          <canvas id="postcard-preview-canvas" width="1200" height="1600"></canvas>
           <img id="postcard-save-img" class="postcard-save-img" alt="圣诞明信片预览（手机长按可保存至相册）" />
+          <div id="preview-status" role="status" hidden><span id="preview-message"></span><button type="button" id="retry-card" hidden>重新打开</button></div>
         </div>
 
         <div class="postcard-controls">
+          <div class="editions" role="group" aria-label="明信片版本">
+            <button type="button" data-edition="classic" aria-pressed="true">原版</button>
+            <button type="button" data-edition="illustrated" aria-pressed="false">绘本版</button>
+          </div>
           <div class="postcard-style-list" id="postcard-style-list" role="group" aria-label="选择明信片风格">
             <button type="button" class="postcard-style-btn" data-card-style="emerald" aria-pressed="true">
               <div>
@@ -2346,8 +2537,8 @@
           </div>
 
           <div class="postcard-blessing-row">
-            <span>印于明信片的冬夜寄语</span>
-            <button type="button" id="btn-shuffle-card-blessing" class="postcard-shuffle-btn">✦ 换一句走心祝福</button>
+            <span>冬夜寄语</span>
+            <button type="button" id="btn-shuffle-card-blessing" class="postcard-shuffle-btn">换一句祝福</button>
           </div>
 
           <button type="button" id="btn-download-postcard" class="cosmos-btn primary" style="width:100%; height:44px; justify-content:center;">
@@ -2356,9 +2547,9 @@
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            <span>高清珍藏这张明信片 (PNG)</span>
+            <span>保存高清明信片</span>
           </button>
-          <div class="postcard-mobile-tip">✦ 手机端 / 微信内可直接长按上方明信片保存至相册</div>
+          <div class="postcard-mobile-tip">也可以长按上方明信片保存到相册</div>
         </div>
       </div>
     </div>
@@ -2399,7 +2590,7 @@
         <span id="inbox-count-pill" style="opacity:0.8; font-variant-numeric: tabular-nums;">(0)</span>
       </button>
       <button type="button" id="tab-studio" class="drawer-tab" role="tab" aria-selected="false" aria-controls="panel-studio">
-        <span>定制赠礼 / 离线封存</span>
+        <span>定制赠礼</span>
       </button>
     </div>
 
@@ -2408,24 +2599,25 @@
       <section id="panel-inbox" class="tab-panel active online-only" role="tabpanel" aria-labelledby="tab-inbox">
         <div class="channel-status">
           <div>
-            <div id="channel-status-line"><span class="status-dot"></span>正在检测星轨回传通道……</div>
-            <div id="channel-sub-line" style="font-size:11.5px; color:var(--slate); margin-top:4px;"></div>
+            <div id="channel-status-line" role="status" aria-live="polite">正在查看新心愿…</div>
+            <div id="channel-sub-line"></div>
           </div>
           <button type="button" id="btn-sync-inbox" class="cosmos-btn sm">刷新</button>
         </div>
 
         <div class="drawer-section-title">
-          <span>对方许下的心愿记录</span>
+          <span>朋友寄来的心愿</span>
           <button type="button" id="btn-export-inbox-json" style="background:none;border:none;color:var(--gold);font-size:12px;cursor:pointer;">导出记录</button>
         </div>
 
         <ul id="inbox-wish-list" class="keepsake-list"></ul>
+        <button type="button" id="backup-inbox">复制私用收件链接 · 请勿转发</button>
       </section>
 
       <!-- Panel 2: Gift Customizer & Dual Offline Sealer (Works 100% Offline too!) -->
       <section id="panel-studio" class="tab-panel" role="tabpanel" aria-labelledby="tab-studio">
         <p class="field-help" style="padding:10px 12px; border-radius:10px; background:rgba(232,196,124,0.07); border:1px solid rgba(232,196,124,0.20); color:rgba(245,236,216,0.88);">
-          ✦ 只有你知道这扇暗门（朋友打开礼盒时完全不可见）。改好称呼、署名与寄语后，可直接一键导出全新的「手机版」或「电脑版」离线单文件发给不同朋友。
+          写好寄语后，把生成的赠礼链接发给朋友。朋友在平安果里寄出的心愿，会出现在「收到的心愿」里。
         </p>
 
         <div class="field-group">
@@ -2454,29 +2646,11 @@
 
         <label class="checkbox-row online-only">
           <input type="checkbox" id="host-enable-cloud" checked />
-          <div>
-            <div style="font-size:13px; color:var(--ivory); margin-bottom:3px;">开启「免后端云端星盒」双通道</div>
-            <div class="field-help">部署在线网页分享时，对方许愿后也能通过你的随机加密暗号实时飞回「收到的心愿」列表。</div>
-          </div>
+          <span style="font-size:14px">自动接收朋友寄来的心愿</span>
         </label>
-
-        <details class="advanced-box online-only">
-          <summary>
-            <span>高级：追加微信 / 飞书 / 钉钉 / Bark Webhook 推送</span>
-            <span style="font-size:11px;">可选</span>
-          </summary>
-          <div class="field-group">
-            <label for="host-webhook-url" class="field-label">自定义 Webhook URL</label>
-            <input id="host-webhook-url" class="field-input" type="url" placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/..." />
-            <p class="field-help">对方许愿时会附带推送包含署名与心愿内容的 JSON 消息。</p>
-          </div>
-        </details>
-
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" id="btn-download-mobile-html" class="cosmos-btn primary" style="flex:1; justify-content:center;">封存手机离线版 (.html)</button>
-          <button type="button" id="btn-download-desktop-html" class="cosmos-btn primary" style="flex:1; justify-content:center;">封存电脑离线版 (.html)</button>
-          <button type="button" id="btn-preview-veil" class="cosmos-btn sm" style="width:100%; justify-content:center;">立即应用并预览朋友拆礼盒体验</button>
-          <button type="button" id="btn-generate-gift" class="cosmos-btn sm online-only" style="width:100%; justify-content:center;">生成在线朋友礼赠链接（可实时收愿）</button>
+        <div class="gift-actions">
+          <button type="button" id="btn-generate-gift" class="cosmos-btn primary online-only">生成在线赠礼链接</button>
+          <button type="button" id="btn-preview-veil" class="cosmos-btn sm" style="width:100%">预览朋友拆礼盒的过程</button>
         </div>
 
         <div id="share-output-box" class="share-output-box online-only" style="display:none;">
@@ -2487,9 +2661,16 @@
           <div id="share-url-preview" class="share-url-preview"></div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" id="btn-copy-share-url" class="cosmos-btn primary sm" style="flex:1; justify-content:center;">复制赠礼链接</button>
-            <button type="button" id="btn-copy-admin-url" class="cosmos-btn sm">复制星主管理秘钥链</button>
+            <button type="button" id="btn-copy-admin-url" class="cosmos-btn sm">复制私用收件链接</button>
           </div>
-          <p class="field-help" id="share-tip-text">把上方「赠礼链接」发给好友；你的「星主秘钥」已安全保存在本机，也可复制星主管理链在手机上查看所有收到的心愿。</p>
+          <p class="field-help" id="share-tip-text">私用收件链接仅供自己保存。</p>
+        </div>
+        <div class="field-group">
+          <p class="field-help">离线文件只在本机保存心愿，不会自动寄出。</p>
+          <div class="offline-actions">
+            <button type="button" class="cosmos-btn sm" id="btn-download-mobile-html">下载手机离线版</button>
+            <button type="button" class="cosmos-btn sm" id="btn-download-desktop-html">下载电脑离线版</button>
+          </div>
         </div>
       </section>
     </div>
@@ -2528,6 +2709,8 @@
   <script>
     (() => {
       'use strict';
+      // Export the original markup, never the open inbox or a recovered wish.
+      const cleanTemplate = document.documentElement.cloneNode(true);
 
       /* ============================================================================
          0. UTF-8 SAFE BASE64 & RANDOM ID UTILITIES
@@ -3531,14 +3714,18 @@
             uniform vec3 uCoreA, uCoreB, uGold;
             out vec4 fragColor;
 
-            float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+            float hash(vec2 p) {
+              vec3 h = fract(p.xyx * vec3(0.1031,0.1030,0.0973));
+              h += dot(h,h.yzx+33.33);
+              return fract((h.x+h.y)*h.z);
+            }
             float noise(vec2 p) {
               vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
               return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
             }
             float fbm(vec2 p) {
               float v = 0.0, a = 0.5; mat2 m = mat2(0.8, 0.6, -0.6, 0.8);
-              for (int i = 0; i < 4; i++) { v += a * noise(p); p = m * p * 2.02; a *= 0.5; }
+              for (int i = 0; i < 3; i++) { v += a * noise(p); p = m * p * 2.02; a *= 0.5; }
               return v;
             }
 
@@ -3548,6 +3735,8 @@
               float rev = clamp(uReveal, 0.0, 1.0);
 
               // Realm 1: Velvet Nordic Solstice Sky + Living Aurora Ribbons + Obsidian Ice Mirror
+              vec3 realmTree=vec3(0.);
+              if (uMorph < 0.9999) {
               vec3 treeSky = mix(vec3(0.006, 0.011, 0.020), uCoreA * (0.35 + 0.35 * rev) + vec3(0.009, 0.016, 0.025), smoothstep(0.95, 0.04, dist));
               float aWave = fbm(vec2(p.x * 1.8 + uTime * 0.038, p.y * 0.8 - uTime * 0.022));
               float aWave2 = fbm(vec2(p.x * 3.0 - uTime * 0.048, p.y * 1.15 + aWave * 1.35));
@@ -3566,24 +3755,26 @@
               float horizonLine = exp(-pow((p.y + 0.24) * 68.0, 2.0)) * exp(-pow(p.x * 1.9, 2.0)) * (0.06 + 0.08 * rev);
               float ripple = sin(p.y * 110.0 - uTime * 1.5 + aWave * 5.0) * 0.5 + 0.5;
               vec3 iceSheen = mix(uCoreB * 0.55, uGold * 0.78, 0.56) * (exp(-pow(p.x * 3.1, 2.0)) * pondMask * (0.05 + (0.11 + ripple * 0.04) * rev) + horizonLine);
-              vec3 realmTree = treeSky + auroraCol + coreRadiance + iceSheen;
+              realmTree = treeSky + auroraCol + coreRadiance + iceSheen;
+              }
 
               // Realm 2: Deep Velvet Celestial Nebula & Golden Milky Way
+              if (uMorph <= 0.001 && uWarp <= 0.01) { fragColor=vec4(realmTree,1.0); return; }
               float neb1 = fbm(p * 2.1 + vec2(uTime * 0.02, -uTime * 0.015));
               float neb2 = fbm(p * 3.4 - vec2(uTime * 0.018, uTime * 0.022) + neb1 * 1.35);
               vec3 cosmosBase = mix(vec3(0.016, 0.012, 0.036), vec3(0.075, 0.042, 0.145), smoothstep(1.05, 0.0, dist));
               vec3 violetCloud = vec3(0.38, 0.22, 0.68) * smoothstep(0.34, 0.82, neb1) * 0.34;
               vec3 indigoCloud = vec3(0.18, 0.32, 0.66) * smoothstep(0.38, 0.86, neb2) * 0.28;
               float galBand = exp(-pow((p.y - p.x * 0.34 + (neb1 - 0.5) * 0.42) * 3.4, 2.0));
-              vec3 goldDust = vec3(0.92, 0.72, 0.44) * galBand * smoothstep(0.28, 0.78, neb2) * 0.26;
-              vec3 realmCosmos = cosmosBase + violetCloud + indigoCloud + goldDust + vec3(0.98, 0.85, 0.62) * exp(-dist * dist * 6.5) * 0.20;
+              vec3 goldDust = vec3(0.92, 0.72, 0.44) * galBand * smoothstep(0.28, 0.78, neb2) * 0.17;
+              vec3 realmCosmos = cosmosBase + violetCloud + indigoCloud + goldDust + vec3(0.98, 0.85, 0.62) * exp(-dist * dist * 7.5) * 0.115;
 
               vec3 col = mix(realmTree, realmCosmos, smoothstep(0.0, 1.0, uMorph));
 
               if (uWarp > 0.01) {
                 float wPow = uWarp * uWarp, ang = atan(p.y, p.x);
                 float rays = pow(0.5 + 0.5 * sin(ang * 24.0 + uTime * 5.0), 4.0) * smoothstep(0.04, 0.55, dist) * exp(-dist * 1.15);
-                col += vec3(0.96, 0.84, 0.62) * (rays * 0.36 + exp(-pow((dist - uWarp * 0.68) * 7.5, 2.0)) * 0.32) * wPow;
+                col += vec3(0.96, 0.84, 0.62) * (rays * 0.16 + exp(-pow((dist - uWarp * 0.68) * 7.5, 2.0)) * 0.32) * wPow;
               }
               fragColor = vec4(col, 1.0);
             }
@@ -3663,7 +3854,7 @@
                 float d = length(pos - uPointer3D);
                 touchGlow = exp(-d * d * 0.75) * uPointerStrength * 0.42;
               }
-              vWaveGlow = waveGlow + touchGlow + ambientVibe;
+              vWaveGlow = waveGlow * 0.38 + touchGlow + ambientVibe;
 
               // Real-time Obsidian Ice Mirror Reflection across y = -2.54
               float reflFade = 1.0;
@@ -3914,12 +4105,15 @@
               else if (kind > 5.5) cosmosCol = mix(vec3(0.82, 0.72, 1.0), vec3(0.98, 0.86, 0.62), phase);
               else cosmosCol = mix(vec3(0.76, 0.82, 1.0), vec3(1.0, 0.92, 0.78), phase);
 
-              float cosmosAlphaBoost = mix(1.0, 1.65, m);
+              float cosmosAlphaBoost = mix(1.0, 0.92, m);
+              if(kind>4.5) alpha *= 0.55;
+              if(kind<0.5) alpha *= 0.64;
+              alpha *= 1.0 - 0.40 * uWarp;
               float finalRev = mix(revVis, 1.0, m);
-              vColor = mix(treeCol, cosmosCol, m) + vec3(1.0, 0.92, 0.72) * (hoverGlow * 0.80 + uWarp * 0.35 + waveGlow * 0.55 + revSpark * 0.46 + musicVibe * 0.45);
+              vColor = mix(treeCol, cosmosCol, m) + vec3(1.0, 0.92, 0.72) * (hoverGlow * 0.80 + uWarp * 0.19 + waveGlow * 0.55 + revSpark * 0.46 + musicVibe * 0.45);
               vAlpha = clamp(alpha * cosmosAlphaBoost * finalRev, 0.0, 1.0) * (0.70 + 0.30 * twinkle) * reflFade;
-              float sizeScale = uReflect > 0.5 ? 1.40 : mix(1.0, 1.24, m);
-              gl_PointSize = clamp((baseSize * 9.0 * sizeScale * uDpr * (1.0 + uWarp * 0.65 + hoverGlow * 0.50 + waveGlow * 0.42 + revSpark * 0.75 + musicVibe * 0.32)) / depthW, 1.2 * uDpr, 42.0 * uDpr);
+              float sizeScale = uReflect > 0.5 ? 1.40 : mix(1.0, 1.09, m);
+              gl_PointSize = clamp((baseSize * 9.0 * sizeScale * uDpr * (1.0 + uWarp * 0.32 + hoverGlow * 0.50 + waveGlow * 0.42 + revSpark * 0.75 + musicVibe * 0.32)) / depthW, 1.2 * uDpr, mix(38.0,21.0,m) * uDpr);
               if (vAlpha <= 0.005) gl_PointSize = 0.0;
             }
           `;
@@ -4207,7 +4401,7 @@
           }
 
           // PASS 2 & 3: 3D Haute-Couture Alpine Fir Christmas Tree (Ice Reflection + Main Solid)
-          if (this.meshProgram && this.meshData && state.morph < 0.92 && state.treeReveal > 0.008) {
+          if (this.meshProgram && this.meshData && state.morph < 0.86 && state.treeReveal > 0.008) {
             gl.enable(gl.DEPTH_TEST);
             gl.depthFunc(gl.LEQUAL);
             gl.depthMask(true);
@@ -4234,7 +4428,7 @@
             gl.uniform3fv(this.meshU.rim, pal.rim);
 
             // 2a. Real-time rippled obsidian ice pond reflection of the 3D Christmas tree
-            if (state.morph < 0.42) {
+            if (state.morph < 0.35) {
               gl.depthMask(false);
               gl.uniform1f(this.meshU.reflect, 1.0);
               gl.drawArrays(gl.TRIANGLES, 0, this.meshData.vertexCount);
@@ -4293,7 +4487,7 @@
           gl.uniform1f(this.u.morph, state.morph);
           gl.uniform1f(this.u.warp, state.warp);
           gl.uniform1f(this.u.pulse, state.pulse);
-          gl.uniform1f(this.u.dpr, state.dpr);
+          gl.uniform1f(this.u.dpr, state.renderDpr);
           gl.uniform3fv(this.u.pointer3D, state.pointer3D);
           gl.uniform1f(this.u.pointerStrength, state.pointerStrength);
           gl.uniform1f(this.u.reveal, state.treeReveal);
@@ -4319,7 +4513,7 @@
       }
 
       /* ============================================================================
-         4. WISH RELAY & GIFT SYSTEM (Fullstack Server + Cloud ntfy + Webhook + Reply Link)
+         4. LOCAL KEEPSAKES AND GIFT PREFERENCES
          ============================================================================ */
       let INITIAL_PREPACKED_GIFT = null;
       try {
@@ -4350,11 +4544,7 @@
         toName: '',
         fromName: DEFAULT_GIFT_FROM,
         greeting: DEFAULT_GIFT_GREETING,
-        boxId: '',
-        hostKey: '',
-        cloudTopic: 'solstice-' + randomToken(14),
-        enableCloud: true,
-        webhookUrl: ''
+        enableCloud: true
       };
       try {
         const h = JSON.parse(localStorage.getItem(HOST_CFG_KEY) || 'null');
@@ -4367,15 +4557,12 @@
         const r = JSON.parse(localStorage.getItem(INBOX_CACHE_KEY) || '[]');
         if (Array.isArray(r)) receivedWishes = r;
       } catch (_) {}
-      function saveInboxCache() { try { localStorage.setItem(INBOX_CACHE_KEY, JSON.stringify(receivedWishes.slice(0, 200))); } catch (_) {} }
+      function saveInboxCache() { try { localStorage.setItem(INBOX_CACHE_KEY, JSON.stringify(receivedWishes.filter(w=>!w.sealed).slice(0, 200))); } catch (_) {} }
 
       const relayState = {
-        serverOnline: false,
         activeGift: null,      // When visitor opens someone else's gift link
         replyWish: null,       // When someone opens a #reply= return wish link
-        unreadCount: 0,
-        serverSSE: null,
-        cloudSSE: null
+        unreadCount: 0
       };
 
       /* ============================================================================
@@ -4482,7 +4669,6 @@
       const hostFromNameInput = document.getElementById('host-from-name');
       const hostGreetingInput = document.getElementById('host-greeting');
       const hostEnableCloudInput = document.getElementById('host-enable-cloud');
-      const hostWebhookInput = document.getElementById('host-webhook-url');
       const btnGenerateGift = document.getElementById('btn-generate-gift');
       const btnDownloadMobileHtml = document.getElementById('btn-download-mobile-html');
       const btnDownloadDesktopHtml = document.getElementById('btn-download-desktop-html');
@@ -4568,7 +4754,6 @@
         mouseX: -9999, mouseY: -9999,
         currentWish: keepsakes.wishes.length ? keepsakes.wishes[0].text : '愿今冬所有温柔与奇迹，都不期而遇',
         currentSender: keepsakes.wishes.length ? (keepsakes.wishes[0].sender || '') : '',
-        sharedWishes: [],
         wishStars: [], blessingNodes: [], hitRects: [], hoveredBlessingId: null, focusedBlessing: null,
         wishMeteor: null, ripples: [], shootingStars: [], viewProj: new Float32Array(16)
       };
@@ -4645,13 +4830,13 @@
           btn.classList.toggle('found', found);
           const item = TREE_TREASURES.find((t) => t.id === id);
           if (item) {
-            btn.title = found ? `已寻获 ${item.name}（点击重温）` : `未寻获的秘密礼物（点击获取旋转指引）`;
+            btn.title = item.type==='apple'?'点平安果写下心愿':found ? `已寻获 ${item.name}（点击重温）` : `未寻获的秘密礼物（点击获取旋转指引）`;
           }
         });
         if (foundCount >= TREE_TREASURES.length) {
           setTreasureWhisper('✦ 你已找齐藏在圣诞树里的全部 5 份秘密礼物 · 点击图标可随时重温');
         } else if (foundCount === 0) {
-          setTreasureWhisper('轻轻拖拽旋转圣诞树，在松枝间找出藏起来的平安果与明信片');
+          setTreasureWhisper('点平安果许愿，转动圣诞树找明信片');
         }
       }
 
@@ -4690,8 +4875,8 @@
         if (treasure.type === 'apple') {
           if (appleVesselCaption) {
             appleVesselCaption.textContent = isFirstFind
-              ? '你在松枝间找到了红宝石平安果 · 把今冬最想说的心愿装进去吧'
-              : '再次捧起这颗红宝石平安果 · 把新的心愿轻轻装进去吧';
+              ? '把今冬最想说的话，装进这颗平安果'
+              : '把新心愿，也装进这颗平安果';
           }
           setTreasureWhisper(isFirstFind ? '✦ 发现了藏在松枝间的「红宝石祈愿平安果」' : '捧起红宝石平安果，写下你的圣诞心愿');
           setWishingState(true);
@@ -4980,6 +5165,7 @@
       }
 
       function setWishingState(open) {
+        if (open) updateDeliveryInfo();
         document.body.setAttribute('data-wishing', String(Boolean(open)));
         if (open) {
           wishError.classList.remove('visible');
@@ -4991,8 +5177,71 @@
       }
 
       /* ============================================================================
-         6. WISH INBOX MERGE, REAL-TIME SSE & MULTI-CHANNEL DISPATCH
+         6. SEALED WISH INBOX
          ============================================================================ */
+      // v1 envelopes. Each mailbox has a private decryption key and a separate read token.
+      // Only (box, pub) travels in a gift link. The server never receives a private key.
+      const SealedMail = (() => {
+        const alg = { name: 'ECDH', namedCurve: 'P-256' };
+        const utf8 = s => new TextEncoder().encode(s);
+        const as64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)))
+          .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        function from64(s) {
+          const str = s.replace(/-/g,'+').replace(/_/g,'/');
+          return Uint8Array.from(atob(str.padEnd(Math.ceil(str.length/4)*4,'=')), c=>c.charCodeAt(0));
+        }
+        const random = n => as64(crypto.getRandomValues(new Uint8Array(n)));
+        const valid = (s,n) => typeof s === 'string' && s.length === n && /^[a-zA-Z0-9_-]+$/.test(s);
+        const address = async token => as64(await crypto.subtle.digest('SHA-256',utf8('winter-inbox.v1.'+token)));
+        const isAddress = a => a && valid(a.box,43) && valid(a.pub,87) && a.pub.startsWith('B');
+        const publicKey = pub => crypto.subtle.importKey('raw',from64(pub),alg,false,[]);
+        const privateKey = a => crypto.subtle.importKey('jwk',
+          { kty:'EC',crv:'P-256',x:a.x,y:a.y,d:a.d },alg,false,['deriveBits']);
+        async function setup(a) {
+          if (!a) {
+            const pair = await crypto.subtle.generateKey(alg,true,['deriveBits']);
+            const {x,y,d} = await crypto.subtle.exportKey('jwk',pair.privateKey);
+            a = {x,y,d,token:random(32)};
+          }
+          if (![a.x,a.y,a.d,a.token].every(s=>valid(s,43))) throw Error('bad key');
+          const {x,y,d,token} = a;
+          const key = await privateKey(a);
+          const pub = as64(new Uint8Array([4,...from64(x),...from64(y)]));
+          const box = await address(token);
+          return {secret:{x,y,d,token}, dest:{pub,box}, key};
+        }
+        async function aes(privatePart, pub, salt, info, use) {
+          const bits = await crypto.subtle.deriveBits({name:'ECDH',public:await publicKey(pub)},privatePart,256);
+          const material = await crypto.subtle.importKey('raw',bits,'HKDF',false,['deriveKey']);
+          return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt,info},material,
+            {name:'AES-GCM',length:256},false,[use]);
+        }
+        const context = (box,id,epk) => utf8(['winter-gift-v1',box,id,epk].join('.'));
+        async function seal(dest, wish) {
+          if (!isAddress(dest) || !valid(wish.id,22)) throw Error('bad destination');
+          const {box,pub}=dest, {id}=wish;
+          const pair=await crypto.subtle.generateKey(alg,true,['deriveBits']);
+          const epk=as64(await crypto.subtle.exportKey('raw',pair.publicKey));
+          const iv=crypto.getRandomValues(new Uint8Array(12));
+          const additionalData=context(box,id,epk);
+          const key=await aes(pair.privateKey,pub,iv,additionalData,'encrypt');
+          const raw=utf8(JSON.stringify({sender:wish.sender,text:wish.text,palette:wish.palette}));
+          const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData},key,raw);
+          return {box,id,epk,iv:as64(iv),ct:as64(ct)};
+        }
+        async function open(account,row) {
+          const {id,epk,ct,received}=row;
+          const iv=from64(row.iv), additionalData=context(account.dest.box,id,epk);
+          const key=await aes(account.key,epk,iv,additionalData,'decrypt');
+          const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData},key,from64(ct));
+          const {sender,text,palette}=JSON.parse(new TextDecoder().decode(bytes));
+          if (typeof text!=='string'||!text.trim()||text.length>68||typeof sender!=='string'||sender.length>14) throw Error('bad letter');
+          return {id,sender,text,palette:['fir','frost','velvet'].includes(palette)?palette:'fir',
+            createdAt:new Date(received).toISOString(),source:'平安果',sealed:true};
+        }
+        return {setup,isAddress,seal,open,random,valid};
+      })();
+
       function mergeReceivedWish(item, notify = false) {
         if (!item || !item.text) return false;
         const id = item.id || ('w-' + encodePayload({ s: item.sender, t: item.text, c: item.createdAt }).slice(0, 14));
@@ -5005,12 +5254,13 @@
           palette: item.palette || 'fir',
           createdAt: item.createdAt || new Date().toISOString(),
           source: item.source || '实时星仪',
+          sealed: item.sealed===true,
           isFresh: notify
         };
 
         receivedWishes.unshift(record);
-        if (receivedWishes.length > 200) receivedWishes.length = 200;
-        saveInboxCache();
+        if (receivedWishes.length > 1000) receivedWishes.length = 1000;
+        if (!item.sealed) saveInboxCache();
         renderInboxList();
         rebuildWishConstellation();
 
@@ -5030,144 +5280,238 @@
         unreadBadge.classList.toggle('visible', relayState.unreadCount > 0);
       }
 
-      async function detectServerAndConnect() {
-        const prepackedGift = INITIAL_PREPACKED_GIFT;
-        const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
-        app.isOffline = !isHttp || Boolean(prepackedGift && prepackedGift.offline);
-        document.body.setAttribute('data-offline', String(app.isOffline));
-        const autoMobile = window.innerWidth <= 760 || ('ontouchstart' in window && window.innerWidth <= 960);
-        app.deviceProfile = (prepackedGift && prepackedGift.device) ? prepackedGift.device : (autoMobile ? 'mobile' : 'desktop');
-        document.body.setAttribute('data-device', app.deviceProfile);
-
-        if (isHttp && !app.isOffline) {
+      const MAIL_API='https://tgc-wish-inbox-7h5c.tgc666y.chatgpt.site/v1/';
+      const TREE_OWNER={"pub":"BKtHIC_OqleeO49T-yJPN3S4e-Ed_Ej61CMkes9cjip7mWa2KhF0IF5dKLoZKNB0TtxeoozJ3VLll3Xvo9bFoQU","box":"jqfoGm0oKsD7rZaLyWc4Dd7KZtXgwSE4Ex-zyNt08UA"};
+      const MAIL_KEY='christmas-gift.mail-key.v1';
+      const byId=id=>document.getElementById(id);
+      let activeMailbox=null, mailboxOpening=null, mailboxError='', storageOK=true, lastCursor=0;
+      let syncTask=null, pollTimer=null, hasSynced=false, unreadable=0;
+      let deliveryTarget=null, currentDelivery=null;
+      const sending=new Set();
+      const receipt=byId('mail-receipt'), receiptText=byId('receipt-text'), retryButton=byId('retry-send');
+      const recovery=byId('recover-wish');
+      const importedKey=location.hash.startsWith('#inbox=') ? location.hash.slice(7) : '';
+      // Opening another gift in this tab changes only the fragment. Discard all prior recipient state.
+      window.addEventListener('hashchange',()=>location.reload());
+      if (importedKey && location.protocol==='https:') history.replaceState(null,'',location.pathname+'?host=1');
+      function privateLink(account) {
+        return new URL('index.html',location.href).href+'?host=1#inbox='+encodePayload(account.secret);
+      }
+      async function postMail(path, data) {
+        const ctrl=new AbortController();
+        const timeout=setTimeout(()=>ctrl.abort(),12000);
+        try {
+          const r=await fetch(MAIL_API+path,{method:'POST',mode:'cors',credentials:'omit',
+            referrerPolicy:'no-referrer',signal:ctrl.signal,keepalive:path==='drop',
+            headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data)});
+          if(!r.ok) throw Error(String(r.status));
+          const result=await r.json();
+          if(result.ok!==true) throw Error('no receipt');
+          return result;
+        } finally { clearTimeout(timeout); }
+      }
+      function openMailbox() {
+        if (mailboxOpening) return mailboxOpening;
+        mailboxOpening=(async()=>{
+          let saved;
+          try { saved=localStorage.getItem(MAIL_KEY); } catch (_) { storageOK=false; }
+          if (!window.crypto?.subtle) throw Error('请用最新版浏览器打开 HTTPS 链接');
+          const decoded=importedKey ? decodePayload(importedKey) : saved ? decodePayload(saved) : undefined;
+          if ((importedKey||saved)&&!decoded) throw Error('收件密钥不完整，请重新打开私用入口');
+          const a=await SealedMail.setup(decoded);
           try {
-            const res = await fetch('/api/health', { cache: 'no-store' });
-            if (res.ok) {
-              const data = await res.json();
-              if (data && data.ok) relayState.serverOnline = true;
+            if (saved&&saved!==encodePayload(a.secret)) {
+              // Retain a previously used key locally when the user deliberately switches mailboxes.
+              const old=await SealedMail.setup(decodePayload(saved));
+              localStorage.setItem(MAIL_KEY+'.backup.'+old.dest.box,saved);
             }
-          } catch (_) {}
-        }
-
-        // Parse URL parameters (?host=1 or ?box=...&admin=... or #gift=... or #reply=...) + optional prepacked JSON
-        const params = new URLSearchParams(location.search);
-        const urlHost = params.get('host');
-        const urlBoxId = params.get('box');
-        const urlAdminKey = params.get('admin');
-        const urlCloud = params.get('cloud');
-
-        if (urlHost === '1' || (urlBoxId && urlAdminKey)) {
-          setExperienceMode('host');
-        } else {
-          setExperienceMode('gift');
-        }
-
-        if (urlBoxId && urlAdminKey) {
-          hostConfig.boxId = urlBoxId;
-          hostConfig.hostKey = urlAdminKey;
-          if (urlCloud) hostConfig.cloudTopic = urlCloud;
-          saveHostConfig();
-          showToast('已恢复星主身份，实时收愿台已连接');
-        }
-
-        const hash = location.hash || '';
-        if (hash.startsWith('#reply=')) {
-          const decoded = decodePayload(hash.slice('#reply='.length));
-          if (decoded && decoded.text) {
-            relayState.replyWish = decoded;
-            mergeReceivedWish({
-              id: decoded.id || ('rep-' + Date.now()),
-              sender: decoded.sender || '远方好友',
-              text: decoded.text,
-              palette: decoded.palette || 'fir',
-              createdAt: decoded.createdAt || new Date().toISOString(),
-              source: '回信星愿链'
-            }, false);
-            openReplyVeil(decoded);
-          }
-        } else if (hash.startsWith('#gift=')) {
-          const decoded = decodePayload(hash.slice('#gift='.length));
-          if (decoded && decoded.fromName) {
-            setExperienceMode('gift');
-            relayState.activeGift = decoded;
-            applyRecipientGiftMode(decoded);
-          }
-        } else if (urlBoxId && !urlAdminKey && relayState.serverOnline) {
+            localStorage.setItem(MAIL_KEY,encodePayload(a.secret));
+            storageOK=localStorage.getItem(MAIL_KEY)===encodePayload(a.secret);
+          } catch (_) { storageOK=false; }
+          activeMailbox=a;
+          return a;
+        })().catch(err=>{
+          mailboxError=err.message.startsWith('请')||err.message.startsWith('收件')?err.message:'收件密钥无效，请重新打开私用入口';
+          throw err;
+        });
+        return mailboxOpening;
+      }
+      function mailStatus(title,sub,kind) {
+        channelStatusLine.dataset.state=kind;
+        channelStatusLine.textContent=title;
+        channelSubLine.textContent=sub;
+      }
+      function mailHelp() {
+        if (!storageOK) return '浏览器无法保存密钥，请保留私用收件链接。';
+        return activeMailbox?.dest.box===TREE_OWNER.box
+          ? '旧赠礼链接和这棵树的新心愿都会送到这里。'
+          : '只接收用本收件箱生成的赠礼。查看原站旧链接的心愿，请用私用收件文件打开。';
+      }
+      function syncHostInbox(manual=true) {
+        if (app.isOffline||app.mode!=='host') return;
+        if (syncTask) return syncTask;
+        syncTask=(async()=>{
+          if (!hasSynced||manual) mailStatus('正在查看新心愿…','请稍候。','waiting');
+          btnSyncInbox.disabled=true;
+          let added=0;
           try {
-            const r = await fetch(`/api/boxes/${encodeURIComponent(urlBoxId)}`);
-            if (r.ok) {
-              const info = await r.json();
-              if (info.ok && info.box) {
-                setExperienceMode('gift');
-                relayState.activeGift = {
-                  ...info.box,
-                  cloudTopic: urlCloud || ''
-                };
-                applyRecipientGiftMode(relayState.activeGift);
+            const a=await openMailbox();
+            for (let i=0; i<8; i++) {
+              const res=await postMail('read',{box:a.dest.box,token:a.secret.token,after:lastCursor});
+              if (!Array.isArray(res.rows)) throw Error('invalid response');
+              if (app.mode!=='host') return;
+              for(const row of res.rows) {
+                if (!Number.isSafeInteger(row.seq)||row.seq<=lastCursor) throw Error('invalid cursor');
+                try {
+                  const item=await SealedMail.open(a,row);
+                  if(mergeReceivedWish(item,hasSynced&&!hostDrawer.classList.contains('open'))) added++;
+                } catch (_) { unreadable++; }
+                lastCursor=row.seq;
               }
+              if (!res.more) break;
             }
-          } catch (_) {}
-        } else if (prepackedGift && prepackedGift.fromName && app.mode !== 'host') {
-          setExperienceMode('gift');
-          relayState.activeGift = prepackedGift;
-          applyRecipientGiftMode(prepackedGift);
+            hasSynced=true;
+            const time=new Date().toLocaleTimeString('zh-CN',{hour12:false});
+            const label=a.dest.box===TREE_OWNER.box?'圣诞树收件箱':'我的收件箱';
+            mailStatus(label+' · '+time+' 已同步',unreadable?'有 '+unreadable+' 条消息无法解密。'+mailHelp():mailHelp(),unreadable?'warn':'ok');
+            if (manual) showToast(added?'收到 '+added+' 条新心愿':'已同步，暂时没有新心愿');
+          } catch (err) {
+            mailStatus('暂时无法同步',mailboxError || '连接失败，请检查网络后点「刷新」。已收到的心愿会保留。','warn');
+          } finally {
+            btnSyncInbox.disabled=false;
+            syncTask=null;
+          }
+        })();
+        return syncTask;
+      }
+      function connectRealtimeStreams() {
+        clearInterval(pollTimer);
+        if (app.isOffline||app.mode!=='host') return;
+        pollTimer=setInterval(()=>{if(!document.hidden&&app.mode==='host') syncHostInbox(false);},9000);
+      }
+      function showInbox() {
+        closeAllOverlays();
+        modalBackdrop.classList.add('open'); modalBackdrop.setAttribute('aria-hidden','false');
+        hostDrawer.classList.add('open'); hostDrawer.setAttribute('aria-hidden','false');
+        switchHostTab('inbox');
+        syncHostInbox(false);
+        btnCloseHost.focus({preventScroll:true});
+      }
+      function displayReceipt(phase,text) {
+        receipt.hidden=false;
+        receipt.dataset.state=phase;
+        receiptText.textContent=text;
+        retryButton.hidden=phase!=='warn';
+      }
+      function updateDeliveryInfo() {
+        document.body.dataset.manualReply=String(!deliveryTarget && app.mode==='gift');
+        byId('wish-submit-btn').querySelector('span').textContent=deliveryTarget?
+          (location.hash.startsWith('#gift=')?'寄出心愿':'寄给树主'):'封入平安果';
+        const previous=keepsakes.wishes.filter(w=>!w.sent && (!w.box||w.box===deliveryTarget?.box));
+        recovery.hidden=!deliveryTarget||!previous.length;
+        recovery.replaceChildren(new Option('找回本机心愿',''));
+        for (const w of previous) {
+          const opt=new Option((w.sent?'已送达 · ':w.pending?'待确认 · ':'')+w.text, String(keepsakes.wishes.indexOf(w)));
+          recovery.add(opt);
         }
-
-        // Sync form inputs with active gift or saved host config so sender can tweak signature effortlessly
-        const activeSrc = relayState.activeGift || prepackedGift || hostConfig;
-        if (hostToNameInput) hostToNameInput.value = activeSrc.toName || hostConfig.toName || '';
-        hostFromNameInput.value = activeSrc.fromName || hostConfig.fromName || DEFAULT_GIFT_FROM;
-        hostGreetingInput.value = activeSrc.greeting || hostConfig.greeting || DEFAULT_GIFT_GREETING;
-        hostEnableCloudInput.checked = hostConfig.enableCloud !== false;
-        hostWebhookInput.value = hostConfig.webhookUrl || '';
-
-        updateChannelStatusUI();
-
-        if (app.mode === 'host' || relayState.replyWish) {
+      }
+      recovery.addEventListener('change',()=>{
+        if (!recovery.value) return;
+        const w=keepsakes.wishes[Number(recovery.value)];
+        if (w) {
+          senderInput.value=w.sender==='匿名星旅人'?'':w.sender||'';
+          wishInput.value=w.text;
+          wishError.classList.remove('visible');
+          wishInput.focus();
+        }
+        recovery.value='';
+      });
+      async function deliver(w, dest) {
+        if (!dest || w.box!==dest.box || sending.has(w.id) || w.sent) return;
+        const report=(state,text)=>{if (w===currentDelivery) displayReceipt(state,text);};
+        sending.add(w.id);
+        report('waiting','正在寄出心愿…');
+        try {
+          const envelope=await SealedMail.seal(dest,w);
+          const ack=await postMail('drop',envelope);
+          if(ack.id!==w.id) throw Error('missing receipt');
+          w.pending=false; w.sent=true;
+          saveKeepsakes();
+          report('ok','心愿已送达对方的收件箱');
+        } catch(err) {
+          report('warn',err.message==='429'?'投递较频繁，请稍后重试':'尚未确认送达，请重试');
+        } finally {
+          sending.delete(w.id);
+          updateDeliveryInfo();
+        }
+      }
+      function retryOutbox() {
+        if (!deliveryTarget||app.mode!=='gift') return;
+        // Only retry explicit, pending submissions to this exact mailbox. Older local wishes lack this flag.
+        const pending=keepsakes.wishes.filter(w=>w.pending && w.box===deliveryTarget.box && w.recipientPub===deliveryTarget.pub);
+        if(pending.length&&!currentDelivery) currentDelivery=pending[0];
+        for (const w of pending.slice(0,10)) deliver(w,deliveryTarget);
+      }
+      retryButton.addEventListener('click',()=>{ if(currentDelivery) deliver(currentDelivery,deliveryTarget); });
+      function resumeMail(){
+        if(document.hidden||app.isOffline) return;
+        if(app.mode==='host') syncHostInbox(false);
+        else retryOutbox();
+      }
+      window.addEventListener('online',resumeMail);
+      document.addEventListener('visibilitychange',resumeMail);
+      window.addEventListener('pageshow',e=>{ if(e.persisted) resumeMail(); });
+      function detectServerAndConnect() {
+        const prepackedGift=INITIAL_PREPACKED_GIFT;
+        app.isOffline=!/^https?:$/.test(location.protocol)||Boolean(prepackedGift?.offline);
+        document.body.dataset.offline=String(app.isOffline);
+        const small=innerWidth<=760||('ontouchstart' in window&&innerWidth<=960);
+        app.deviceProfile=prepackedGift?.device||(small?'mobile':'desktop');
+        document.body.dataset.device=app.deviceProfile;
+        const params=new URLSearchParams(location.search), hash=location.hash;
+        const oldAdmin=params.get('box')&&params.get('admin');
+        const host=!app.isOffline && (params.get('host')==='1'||oldAdmin||importedKey);
+        setExperienceMode(host?'host':'gift');
+        if (hash.startsWith('#reply=')) {
+          const d=decodePayload(hash.slice(7));
+          if (typeof d?.text==='string' && d.text.trim() && d.text.length<=68) {
+            const r={id:typeof d.id==='string'?'reply-'+d.id.slice(0,60):'rep-'+Date.now(),text:d.text,
+              sender:typeof d.sender==='string'?d.sender.slice(0,14):'远方好友',palette:typeof d.palette==='string'?d.palette:'fir',
+              createdAt:typeof d.createdAt==='string'?d.createdAt:new Date().toISOString(),source:'回信星愿链'};
+            relayState.replyWish=r;
+            mergeReceivedWish(r,false); openReplyVeil(r);
+          }
+        } else if (!host) {
+          const shared=hash.startsWith('#gift=');
+          const d=shared?decodePayload(hash.slice(6)):prepackedGift;
+          if (d&&typeof d.fromName==='string' && (!d.toName || typeof d.toName==='string')) {
+            const gift={toName:d.toName||'',fromName:d.fromName,title:typeof d.title==='string'?d.title:'',
+              greeting:typeof d.greeting==='string'?d.greeting:'',palette:typeof d.palette==='string'?d.palette:''};
+            relayState.activeGift=gift;
+            applyRecipientGiftMode(gift);
+            if (!app.isOffline) {
+              // New links carry a write address only. Legacy links belong to the original tree.
+              if (shared && d.mailVersion===1) deliveryTarget=SealedMail.isAddress(d.mail)?d.mail:null;
+              else if (!shared || (typeof d.cloudTopic==='string' && /^solstice-[a-z0-9]{14}$/.test(d.cloudTopic))) deliveryTarget=TREE_OWNER;
+            }
+          } else if (shared) showToast('赠礼链接不完整，请重新打开原链接');
+        }
+        const src=relayState.activeGift||hostConfig;
+        hostToNameInput.value=src.toName||'';
+        hostFromNameInput.value=src.fromName||DEFAULT_GIFT_FROM;
+        hostGreetingInput.value=src.greeting||DEFAULT_GIFT_GREETING;
+        hostEnableCloudInput.checked=hostConfig.enableCloud!==false;
+        updateDeliveryInfo();
+        if (app.mode==='host' || relayState.replyWish) {
           finishPrologueImmediately();
-          if (!relayState.activeGift) {
-            await syncHostInbox(false);
+          if (app.mode==='host') {
+            showInbox();
             connectRealtimeStreams();
           }
         } else {
           startPrologueJourney();
+          retryOutbox();
         }
-        fetchSharedWishes();
-      }
-
-      async function fetchSharedWishes() {
-        if (app.isOffline || location.protocol === 'file:') return;
-        try {
-          const res = await fetch('/api/shared-wishes', { cache: 'no-store' });
-          if (!res.ok) return;
-          const data = await res.json();
-          if (data && Array.isArray(data.wishes)) {
-            app.sharedWishes = data.wishes.slice(0, 120);
-            buildBlessingUniverse(app.currentWish);
-          }
-        } catch (_) {}
-      }
-
-      async function saveSharedWishToCloud(wishRecord) {
-        if (app.isOffline || location.protocol === 'file:') return;
-        try {
-          const res = await fetch('/api/shared-wishes', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              id: wishRecord.id,
-              sender: wishRecord.sender,
-              text: wishRecord.text,
-              createdAt: wishRecord.createdAt
-            })
-          });
-          if (res.ok) {
-            const data = await res.json();
-            if (data && Array.isArray(data.wishes)) {
-              app.sharedWishes = data.wishes.slice(0, 120);
-            }
-          }
-        } catch (_) {}
       }
 
       function applyRecipientGiftMode(gift) {
@@ -5189,202 +5533,7 @@
         giftVeil.setAttribute('aria-hidden', 'false');
       }
 
-      function updateChannelStatusUI() {
-        if (relayState.serverOnline) {
-          channelStatusLine.innerHTML = '<span class="status-dot"></span>全栈实时星仪已连接（本地/云端 SSE 秒级推送）';
-          channelSubLine.textContent = hostConfig.enableCloud
-            ? `已同步启用云端星盒暗号（${hostConfig.cloudTopic.slice(0, 14)}…），纯静态分享也可收愿。`
-            : '所有通过你的链接许下的愿望将持久化存储至 data/store.json。';
-        } else if (hostConfig.enableCloud && hostConfig.cloudTopic) {
-          channelStatusLine.innerHTML = '<span class="status-dot cloud"></span>免后端云端星盒已就绪（ntfy 加密暗号通道）';
-          channelSubLine.textContent = `当前私密暗号：${hostConfig.cloudTopic} · 无需服务器即可跨设备接收好友心愿。`;
-        } else {
-          channelStatusLine.innerHTML = '<span class="status-dot cloud"></span>离线回信模式';
-          channelSubLine.textContent = '好友许愿后可点「寄回这颗星愿」生成回信链接发回给你。';
-        }
-      }
 
-      async function syncHostInbox(manual = true) {
-        let added = 0;
-
-        // 1. Pull from fullstack Node server (auto-fallback to default box if stale local boxId returns 403)
-        if (relayState.serverOnline) {
-          const pullBox = async (boxId, hostKey) => {
-            const qs = new URLSearchParams({ boxId });
-            if (hostKey) qs.set('hostKey', hostKey);
-            return fetch(`/api/wishes?${qs.toString()}`, { cache: 'no-store' });
-          };
-          try {
-            let res = await pullBox(hostConfig.boxId || 'default', hostConfig.hostKey);
-            if (res.status === 403 && hostConfig.boxId) {
-              // Stale box credentials from a previous server store reset — clear silently & fall back to default
-              hostConfig.boxId = '';
-              hostConfig.hostKey = '';
-              saveHostConfig();
-              res = await pullBox('default', '');
-            }
-            if (res.ok) {
-              const data = await res.json();
-              if (data.ok && Array.isArray(data.wishes)) {
-                for (let i = data.wishes.length - 1; i >= 0; i--) {
-                  if (mergeReceivedWish({ ...data.wishes[i], source: '实时服务' }, false)) added++;
-                }
-              }
-            }
-          } catch (_) {}
-        }
-
-        // 2. Pull historical messages from cloud ntfy topic (only in pure static mode without fullstack server)
-        if (!relayState.serverOnline && hostConfig.enableCloud && hostConfig.cloudTopic && location.protocol !== 'file:') {
-          try {
-            const res = await fetch(`https://ntfy.sh/${encodeURIComponent(hostConfig.cloudTopic)}/json?poll=1&since=all`);
-            if (res.ok) {
-              const txt = await res.text();
-              const lines = txt.split('\n').filter(Boolean);
-              for (const line of lines) {
-                try {
-                  const evt = JSON.parse(line);
-                  if (evt.event === 'message' && evt.message) {
-                    const payload = decodePayload(evt.message) || tryParseJson(evt.message);
-                    if (payload && payload.text) {
-                      if (mergeReceivedWish({
-                        id: evt.id || payload.id,
-                        sender: payload.sender,
-                        text: payload.text,
-                        palette: payload.palette,
-                        createdAt: payload.createdAt || new Date((evt.time || Date.now() / 1000) * 1000).toISOString(),
-                        source: '云端星盒'
-                      }, false)) added++;
-                    }
-                  }
-                } catch (_) {}
-              }
-            }
-          } catch (_) {}
-        }
-
-        renderInboxList();
-        if (manual) {
-          showToast(added > 0 ? `已同步 ${added} 条新的心愿` : '星主收愿台已是最新状态');
-        }
-      }
-
-      function tryParseJson(str) {
-        try { return JSON.parse(str); } catch (_) { return null; }
-      }
-
-      function connectRealtimeStreams() {
-        // Close existing streams
-        if (relayState.serverSSE) { relayState.serverSSE.close(); relayState.serverSSE = null; }
-        if (relayState.cloudSSE) { relayState.cloudSSE.close(); relayState.cloudSSE = null; }
-        if (app.isOffline) return;
-
-        if (relayState.serverOnline) {
-          const boxId = hostConfig.boxId || 'default';
-          const qs = new URLSearchParams({ boxId });
-          if (hostConfig.hostKey) qs.set('hostKey', hostConfig.hostKey);
-          try {
-            const es = new EventSource(`/api/stream?${qs.toString()}`);
-            es.addEventListener('wish', (e) => {
-              const wish = tryParseJson(e.data);
-              if (wish) mergeReceivedWish({ ...wish, source: '实时服务' }, true);
-            });
-            relayState.serverSSE = es;
-          } catch (_) {}
-        }
-
-        if (!relayState.serverOnline && hostConfig.enableCloud && hostConfig.cloudTopic && location.protocol !== 'file:') {
-          try {
-            const es = new EventSource(`https://ntfy.sh/${encodeURIComponent(hostConfig.cloudTopic)}/sse`);
-            es.onmessage = (e) => {
-              const evt = tryParseJson(e.data);
-              if (evt && evt.event === 'message' && evt.message) {
-                const payload = decodePayload(evt.message) || tryParseJson(evt.message);
-                if (payload && payload.text) {
-                  mergeReceivedWish({
-                    id: evt.id || payload.id,
-                    sender: payload.sender,
-                    text: payload.text,
-                    palette: payload.palette,
-                    createdAt: payload.createdAt || new Date().toISOString(),
-                    source: '云端星盒'
-                  }, true);
-                }
-              }
-            };
-            relayState.cloudSSE = es;
-          } catch (_) {}
-        }
-      }
-
-      async function dispatchWishToRelays(wishRecord) {
-        if (app.isOffline) return [];
-        const targetBoxId = relayState.activeGift?.boxId || hostConfig.boxId || 'default';
-        const targetCloud = relayState.activeGift?.cloudTopic || (hostConfig.enableCloud ? hostConfig.cloudTopic : '');
-        const targetWebhook = relayState.activeGift?.webhookUrl || hostConfig.webhookUrl || '';
-        const deliveredVia = [];
-
-        // Channel 1: Fullstack Node API
-        if (relayState.serverOnline) {
-          try {
-            const res = await fetch('/api/wishes', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                boxId: targetBoxId,
-                sender: wishRecord.sender,
-                text: wishRecord.text,
-                palette: wishRecord.palette,
-                isPrivate: true
-              })
-            });
-            if (res.ok) deliveredVia.push('server');
-          } catch (_) {}
-        }
-
-        // Channel 2: Zero-backend Cloud Starbox (ntfy) — used automatically when fullstack server is absent (e.g. static hosting)
-        if (targetCloud && !deliveredVia.includes('server')) {
-          try {
-            const encoded = encodePayload({
-              id: wishRecord.id,
-              sender: wishRecord.sender,
-              text: wishRecord.text,
-              palette: wishRecord.palette,
-              createdAt: wishRecord.createdAt
-            });
-            const res = await fetch(`https://ntfy.sh/${encodeURIComponent(targetCloud)}`, {
-              method: 'POST',
-              body: encoded
-            });
-            if (res.ok) deliveredVia.push('cloud');
-          } catch (_) {}
-        }
-
-        // Channel 3: Custom Webhook (Feishu / DingTalk / Bark / Generic)
-        if (targetWebhook) {
-          try {
-            const summary = `✦ 冬至星仪收到来自「${wishRecord.sender}」的圣诞心愿：\n「${wishRecord.text}」`;
-            const body = {
-              msg_type: 'text',
-              msgtype: 'text',
-              content: { text: summary },
-              text: { content: summary },
-              title: '冬至星仪 · 新心愿抵达',
-              body: summary,
-              wish: wishRecord
-            };
-            await fetch(targetWebhook, {
-              method: 'POST',
-              mode: 'no-cors',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(body)
-            });
-            deliveredVia.push('webhook');
-          } catch (_) {}
-        }
-
-        return deliveredVia;
-      }
 
       /* ============================================================================
          7. 3D BLESSING FIRMAMENT BUILDER & WISH CEREMONY
@@ -5394,7 +5543,7 @@
         const nodes = [];
         let idCounter = 1;
 
-        // 1. Permanent Shared Wishes from every friend who ever made a wish here (never disappear!)
+        // Keep this sky local. Never load the private inbox into another visitor’s sky.
         const seenTexts = new Set();
         const permanentWishes = [];
         const addPerm = (w) => {
@@ -5404,7 +5553,6 @@
           seenTexts.add(key);
           permanentWishes.push(w);
         };
-        if (Array.isArray(app.sharedWishes)) app.sharedWishes.forEach(addPerm);
         if (Array.isArray(keepsakes.wishes)) keepsakes.wishes.forEach(addPerm);
 
         const golden = Math.PI * (3 - Math.sqrt(5));
@@ -5458,7 +5606,7 @@
         const combined = [
           { text: app.currentWish, sender: app.currentSender },
           ...keepsakes.wishes.filter((w) => w.text !== app.currentWish),
-          ...receivedWishes.filter((w) => w.text !== app.currentWish)
+          ...(app.mode==='host' ? receivedWishes.filter((w) => w.text !== app.currentWish) : [])
         ].slice(0, 14);
 
         app.wishStars = combined.map((w, i) => {
@@ -5511,7 +5659,7 @@
         updateTreasureHud();
         const sender = (senderName || '').trim() || '匿名星旅人';
         const wishRecord = {
-          id: 'w-' + Date.now().toString(36) + '-' + randomToken(4),
+          id: SealedMail.random(16),
           sender,
           text: clean,
           palette: app.paletteKey,
@@ -5520,18 +5668,23 @@
 
         setActiveWishDisplay(clean, senderName ? sender : '');
 
+        currentDelivery=null;
+        receipt.hidden=true;
         if (!options.skipSave) {
-          keepsakes.wishes.unshift({ text: clean, sender, time: formatTimeLabel(wishRecord.createdAt) });
-          if (keepsakes.wishes.length > 60) keepsakes.wishes.pop();
+          const dest=app.mode==='gift' ? deliveryTarget : null;
+          const pending=dest && keepsakes.wishes.find(w=>w.pending && w.box===dest.box && w.recipientPub===dest.pub && w.text===clean && w.sender===sender);
+          const w=pending || {...wishRecord, time:formatTimeLabel(wishRecord.createdAt), box:dest?.box||'',
+            recipientPub:dest?.pub||'',pending:Boolean(dest)};
+          if (!pending) keepsakes.wishes.unshift(w);
+          if (keepsakes.wishes.length>60) {
+            const index=keepsakes.wishes.findLastIndex(item=>!item.pending);
+            if (index>0) keepsakes.wishes.splice(index,1);
+          }
           saveKeepsakes();
           updateCountersAndDrawer();
-
-          // Permanently persist to shared cloud firmament so every friend's wish stays forever!
-          app.sharedWishes.unshift(wishRecord);
-          saveSharedWishToCloud(wishRecord);
-
-          // Quietly deliver the wish through configured channels without breaking gift immersion
-          dispatchWishToRelays(wishRecord);
+          currentDelivery=w;
+          if (dest) deliver(w,dest);
+          else displayReceipt('waiting','心愿已留在这台设备上');
         }
 
         buildBlessingUniverse(clean);
@@ -5543,62 +5696,125 @@
           return;
         }
 
-        app.warping = true;
-        document.body.setAttribute('data-warping', 'true');
-        app.pulse = 1.0;
+        app.pulse=1;
         audio.playWarpChord(true);
-        app.wishMeteor = { progress: 0, text: clean };
-
-        portalBannerTitle.textContent = options.bannerTitle || '心愿已封入平安果';
-        portalBannerSub.textContent = `「${clean.length > 26 ? clean.slice(0, 26) + '…' : clean}」正带着星光升入夜空，为你唤醒漫天走心祝福……`;
-        portalBanner.classList.add('visible');
-
-        const fast = prefersReducedMotion;
-        setTimeout(() => {
-          app.targetMorph = 1; app.targetDistance = 5.6; app.targetPitch = -0.02;
-          app.targetFov = fast ? 54 : 74;
-          setRealmUI('cosmos');
-          app.ripples.push({ x: app.width * 0.5, y: app.height * 0.42, r: 14, maxR: Math.max(app.width, app.height) * 0.72, alpha: 0.9, color: '248, 226, 181' });
-        }, fast ? 150 : 880);
-
-        setTimeout(() => {
-          app.targetFov = 54; app.targetDistance = 5.4;
-          portalBanner.classList.remove('visible');
-        }, fast ? 350 : 1950);
-
-        setTimeout(() => {
-          app.warping = false;
-          document.body.setAttribute('data-warping', 'false');
-          app.wishMeteor = null;
-          for (let i = 0; i < 6; i++) {
-            app.shootingStars.push({
-              x: Math.random() * app.width, y: Math.random() * app.height * 0.35,
-              vx: -160 - Math.random() * 140, vy: 85 + Math.random() * 110, life: 1.15
-            });
-          }
-        }, fast ? 500 : 2850);
+        portalBannerTitle.textContent=options.bannerTitle || '心愿已封入平安果';
+        portalBannerSub.textContent='';
+        startPassage('cosmos',true);
       }
 
-      function switchRealmDirectly(targetRealm) {
-        if (app.warping || app.realm === targetRealm) return;
-        closeAllOverlays();
-        app.warping = true;
-        document.body.setAttribute('data-warping', 'true');
-        audio.playWarpChord(targetRealm === 'cosmos');
-
-        if (targetRealm === 'cosmos') {
-          if (!app.blessingNodes.length) buildBlessingUniverse(app.currentWish);
-          app.targetMorph = 1; app.targetDistance = 5.4; app.targetPitch = -0.02;
-          app.targetFov = prefersReducedMotion ? 54 : 68;
-          setRealmUI('cosmos');
-        } else {
-          app.targetMorph = 0; app.targetDistance = 10.8; app.targetPitch = -0.04;
-          app.targetFov = prefersReducedMotion ? 44 : 60;
-          setRealmUI('tree');
+      // One frame clock drives the shooting star, camera, WebGL and the controls.
+      let passage=null;
+      const between=(a,b,t)=>a+(b-a)*t;
+      function slope(t) {t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);}
+      function startPassage(to,withWish=false) {
+        const sky=to==='cosmos';
+        app.warping=true;
+        document.body.dataset.warping='true';
+        app.isDragging=false;
+        app.targetPointerStrength=0;
+        app.hoveredBlessingId=null;
+        app.targetDistance=sky?5.4:10.8;
+        app.targetPitch=sky?-0.02:-0.04;
+        app.targetMorph=sky?1:0;
+        app.targetFov=sky?54:44;
+        passage={to,from:app.morph,start:performance.now(),sky,withWish,fromD:app.distance,
+          fromFov:app.fov,fromPitch:app.pitch,fromY:app.camCenterY,
+          duration:prefersReducedMotion?280:(withWish?2240:1430),crossed:false};
+        if(withWish && !prefersReducedMotion) app.wishMeteor={progress:0,flight:true};
+        portalBanner.classList.remove('visible');
+        portalBanner.style.opacity='0';
+      }
+      function advancePassage(now) {
+        const f=passage;
+        if (!f) return;
+        const t=Math.min(1,Math.max(0,(now-f.start)/f.duration));
+        const lead=f.withWish&&!prefersReducedMotion ? .16:0;
+        const glide=slope((t-lead)/(1-lead));
+        // Almost linear in the middle: the particle shader already eases individual paths.
+        const morphT=Math.min(1,Math.max(0,(t-lead)/(0.94-lead)));
+        const morph=morphT*.68+.32*slope(morphT);
+        app.morph=between(f.from,app.targetMorph,morph);
+        const arc=Math.sin(Math.PI*glide);
+        app.warp=prefersReducedMotion?0:arc*.61;
+        app.distance=between(f.fromD,app.targetDistance,glide);
+        app.fov=between(f.fromFov,app.targetFov,glide)+(prefersReducedMotion?0:arc*5);
+        app.pitch=between(f.fromPitch,app.targetPitch,glide);
+        app.camCenterY=between(f.fromY,f.sky?.18:app.targetCenterY,glide);
+        if (f.withWish && !prefersReducedMotion) {
+          if (app.wishMeteor) app.wishMeteor.progress=slope(t/.49);
+          if (t>=.5) app.wishMeteor=null;
+          const alpha=slope(t/.16)*(1-slope((t-.38)/.24));
+          portalBanner.style.opacity=String(alpha);
+          portalBanner.style.transform='translate(-50%,'+(-36-23*slope(t/.63))+'%)';
         }
-
-        setTimeout(() => { app.targetFov = targetRealm === 'cosmos' ? 54 : 44; }, prefersReducedMotion ? 100 : 750);
-        setTimeout(() => { app.warping = false; document.body.setAttribute('data-warping', 'false'); }, prefersReducedMotion ? 200 : 1450);
+        if (!f.crossed && glide>=.42) {
+          f.crossed=true;
+          setRealmUI(f.to);
+          if (!prefersReducedMotion && f.withWish) {
+            app.ripples.push({x:app.width*.5,y:app.height*.47,r:8,maxR:Math.min(app.width,app.height)*.32,alpha:.56,color:'248,226,181'});
+          }
+        }
+        if(t>=1) {
+          passage=null;
+          app.warping=false; app.warp=0; app.wishMeteor=null;
+          portalBanner.style.opacity='0';
+          document.body.dataset.warping='false';
+        }
+      }
+      function switchRealmDirectly(targetRealm) {
+        if (app.warping||app.realm===targetRealm) return;
+        closeAllOverlays();
+        audio.playWarpChord(targetRealm==='cosmos');
+        if(targetRealm==='cosmos'&&!app.blessingNodes.length) buildBlessingUniverse(app.currentWish);
+        startPassage(targetRealm);
+      }
+      // Pack CJK in em units. Do not force font shaping for every hidden star mid-flight.
+      const skySerif=getComputedStyle(document.documentElement).getPropertyValue('--font-serif').trim();
+      const lineLayouts=new Map();
+      const measureSky=document.createElement('canvas').getContext('2d');
+      function skyLayout(text,width,fontSize,weight,maxLines) {
+        const key=[width,fontSize,weight,maxLines,text].join('|');
+        if (lineLayouts.has(key)) return lineLayouts.get(key);
+        const font=weight+' '+fontSize+'px '+skySerif;
+        const lines=[];
+        const glyphs=Array.from(text);
+        const units=glyphs.map(ch=>ch===' '?0.34:/[iIl.,!'|]/.test(ch)?.35:/[a-z0-9]/.test(ch)?.59:/[A-Z]/.test(ch)?.76:/[\ufe0f\u200d]/.test(ch)?0:1);
+        let from=0;
+        let maxLineW=0;
+        const em=width/fontSize;
+        while(from<glyphs.length && lines.length<maxLines) {
+          let next=from, used=0;
+          while(next<glyphs.length && (next===from||used+units[next]<=em)) used+=units[next++];
+          const ellipsis=next<glyphs.length && lines.length===maxLines-1;
+          if(ellipsis) {
+            while(next>from+1 && used+1>em) used-=units[--next];
+            used+=1;
+          } else if(next>from+1 && /[，、。！？」；：…]/.test(glyphs[next])) used-=units[--next];
+          lines.push(glyphs.slice(from,next).join('')+(ellipsis?'…':''));
+          maxLineW=Math.max(maxLineW,Math.min(width,Math.ceil(used*fontSize)+1));
+          from=next;
+        }
+        const result={lines,maxLineW,font};
+        if(lineLayouts.size>=768) lineLayouts.clear();
+        lineLayouts.set(key,result);
+        return result;
+      }
+      function warmSkyFonts() {
+        // Resolve system CJK fallback before the camera moves, in small idle tasks.
+        const sizes=[14,12,13,15,16,17,18];
+        function next() {
+          if(!sizes.length) return;
+          if(app.warping) return;
+          const px=sizes.shift();
+          measureSky.font='400 '+px+'px '+skySerif;
+          measureSky.fillText('平安夜，愿你常安。',0,22);
+          measureSky.font='500 '+px+'px '+skySerif;
+          measureSky.fillText('星光 · 冬天的心愿',0,26);
+          if (window.requestIdleCallback) requestIdleCallback(next,{timeout:220});
+          else setTimeout(next,64);
+        }
+        next();
       }
 
       function spawnExtraBlessingsAtClick(screenX, screenY) {
@@ -5784,11 +6000,12 @@
         ctx.restore();
       }
 
-      function drawWishMeteor(vp) {
+      function drawWishMeteor(vp,dt) {
         if (!app.wishMeteor) return;
-        app.wishMeteor.progress = Math.min(1, app.wishMeteor.progress + 0.019);
-        const u = app.wishMeteor.progress, turns = 2.6;
+        if (!app.wishMeteor.flight) app.wishMeteor.progress=Math.min(1,app.wishMeteor.progress+dt*1.14);
+        const u = app.wishMeteor.progress, turns = app.wishMeteor.flight?1.5:2.6;
         ctx.save();
+        if (app.wishMeteor.flight) ctx.globalAlpha=1-slope((u-.80)/.20);
         for (let i = 0; i < 26; i++) {
           const ut = Math.max(0, u - i * 0.012);
           const th = ut * Math.PI * 2 * turns + app.yaw;
@@ -5874,29 +6091,12 @@
 
         const projectedBlessings = [];
         const slowFactor = prefersReducedMotion ? 0.15 : 1.0;
-        const serifFont = getComputedStyle(document.documentElement).getPropertyValue('--font-serif');
+        const serifFont=skySerif;
         const isMobileCosmos = app.width < 680;
         const maxTextW = isMobileCosmos ? Math.max(180, app.width - 74) : Math.min(540, app.width - 110);
 
-        const wrapBlessingLines = (text, maxW, maxLines) => {
-          const lines = [];
-          let line = '';
-          for (let i = 0; i < text.length; i++) {
-            const ch = text[i];
-            if (ctx.measureText(line + ch).width > maxW && line.length > 0) {
-              if (lines.length + 1 >= maxLines) {
-                lines.push(line.slice(0, Math.max(1, line.length - 1)) + '…');
-                return lines;
-              }
-              lines.push(line);
-              line = ch;
-            } else {
-              line += ch;
-            }
-          }
-          if (line) lines.push(line);
-          return lines;
-        };
+        const dockRoom = app.height<500?108:(isMobileCosmos?177:130);
+        if(cosmosVis<.26) {ctx.restore(); return;}
 
         for (const node of app.blessingNodes) {
           const age = app.time - node.bornAt - node.revealDelay;
@@ -5907,19 +6107,16 @@
           const z = Math.sin(ang) * node.radius;
           const y = node.baseY + Math.sin(app.time * 0.52 * slowFactor + node.bobPhase) * 0.16;
           const p = projectPoint(vp, x, y, z, app.width, app.height);
-          if (!p || p.sx < 12 || p.sx > app.width - 12 || p.sy < 82 || p.sy > app.height - 142) continue;
+          if (!p || p.sx < 12 || p.sx > app.width - 12 || p.sy < 82 || p.sy > app.height - dockRoom) continue;
 
           const depthFactor = Math.max(0.24, Math.min(1.12, 5.2 / p.w));
           const fontSize = isMobileCosmos
-            ? Math.max(11, Math.min(14, Math.round(node.isEcho ? (12.2 + depthFactor * 1.6) : (11.2 + depthFactor * 1.4))))
+            ? node.isEcho?14:13
             : Math.max(11, Math.min(18, Math.round(
                 node.isEcho ? (13.5 + depthFactor * 3.6) : node.tier === 1 ? (11.5 + depthFactor * 3.0) : (10.5 + depthFactor * 2.0)
               )));
 
-          ctx.font = `${node.isEcho ? '500' : '400'} ${fontSize}px ${serifFont}`;
-          const lines = wrapBlessingLines(node.text, maxTextW, isMobileCosmos ? 3 : 2);
-          let maxLineW = 0;
-          for (const ln of lines) maxLineW = Math.max(maxLineW, ctx.measureText(ln).width);
+          const {lines,maxLineW}=skyLayout(node.text,maxTextW,fontSize,node.isEcho?'500':'400',isMobileCosmos?3:2);
           const lineH = fontSize + 5;
           const boxW = Math.min(app.width - 24, maxLineW + 32);
           const boxH = lines.length * lineH + 12;
@@ -5929,17 +6126,21 @@
           if (isMobileCosmos) {
             bx = Math.max(12, Math.min(app.width - 12 - boxW, bx));
           }
-          const minEdge = Math.min(bx - 10, (app.width - 10) - (bx + boxW), by - 74, (app.height - 134) - (by + boxH));
+          const minEdge = Math.min(bx - 10, (app.width - 10) - (bx + boxW), by - 74, (app.height - dockRoom + 10) - (by + boxH));
           if (minEdge < 0) continue;
-          const edgeFade = Math.max(0, Math.min(1, (minEdge + (isMobileCosmos ? 18 : 0)) / 52));
+          const edgeFade = isMobileCosmos ? slope(Math.min(by-74,app.height-dockRoom+10-by-boxH)/29) : slope(minEdge/45);
 
+          if(mainStarScreen) {
+            const anchor=mainStarScreen.sy + 28 + 40 * mainStarScreen.scale;
+            if (by<anchor+23 && by+boxH>anchor-23 && Math.abs(bx+boxW/2-mainStarScreen.sx)<boxW/2+Math.min(284,app.width*.5)) continue;
+          }
           let coreClearance = 1.0;
           if (mainStarScreen) {
             const dxC = Math.max(bx - mainStarScreen.sx, 0, mainStarScreen.sx - (bx + boxW));
             const dyC = Math.max(by - mainStarScreen.sy, 0, mainStarScreen.sy - (by + boxH));
             const distToStar = Math.hypot(dxC, dyC);
-            const clearR = isMobileCosmos ? 72 : 96;
-            const innerR = isMobileCosmos ? 38 : 52;
+            const clearR = isMobileCosmos ? 62 : 96;
+            const innerR = isMobileCosmos ? 35 : 52;
             if (distToStar < clearR) coreClearance = Math.max(0, (distToStar - innerR) / (clearR - innerR));
           }
           if (edgeFade * coreClearance <= 0.04) continue;
@@ -5970,7 +6171,7 @@
           if (collides) continue;
           acceptedBoxes.push({ x1: item.bx, y1: item.by, x2: item.bx + item.boxW, y2: item.by + item.boxH });
           visibleToDraw.push(item);
-          if (visibleToDraw.length >= 36) break;
+          if (visibleToDraw.length >= (isMobileCosmos?6:18)) break;
         }
 
         visibleToDraw.sort((a, b) => b.p.w - a.p.w);
@@ -5980,8 +6181,8 @@
           const { node, p, fadeIn, depthFactor, fontSize, lines, lineH, bx, by, boxW, boxH, edgeFade, coreClearance } = item;
           const isHovered = app.hoveredBlessingId === node.id;
           let baseAlpha = isHovered ? 1.0 : node.isEcho ? (0.88 + depthFactor * 0.12) : node.tier === 1 ? (0.76 + depthFactor * 0.22) : (0.64 + depthFactor * 0.24);
-          const alpha = Math.min(1, baseAlpha * fadeIn * edgeFade * coreClearance * cosmosVis);
-          if (alpha < 0.34) continue;
+          const alpha = Math.min(1, Math.max(.86,baseAlpha) * fadeIn * edgeFade * coreClearance * slope((cosmosVis-.26)/.74));
+          if (alpha < 0.1) continue;
 
           if (app.mouseX >= bx && app.mouseX <= bx + boxW && app.mouseY >= by && app.mouseY <= by + boxH) hoveredId = node.id;
 
@@ -6000,7 +6201,7 @@
           } else if (node.isEcho) {
             ctx.fillStyle = `rgba(14, 9, 28, ${0.88 * alpha})`; ctx.strokeStyle = `rgba(232, 196, 124, ${0.60 * alpha})`; ctx.lineWidth = 0.95;
           } else {
-            ctx.fillStyle = `rgba(9, 6, 20, ${0.84 * alpha})`; ctx.strokeStyle = `rgba(198, 174, 248, ${0.34 * alpha})`; ctx.lineWidth = 0.78;
+            ctx.fillStyle = `rgba(9, 6, 20, ${0.95 * alpha})`; ctx.strokeStyle = `rgba(198, 174, 248, ${0.34 * alpha})`; ctx.lineWidth = 0.78;
           }
           ctx.fill(); ctx.stroke();
 
@@ -6013,10 +6214,10 @@
           ctx.font = `${node.isEcho ? '500' : '400'} ${fontSize}px ${serifFont}`;
           ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
           ctx.shadowColor = isHovered || node.isEcho ? 'rgba(232, 196, 124, 0.45)' : 'rgba(8, 5, 18, 0.85)';
-          ctx.shadowBlur = isHovered ? 14 : (node.isEcho ? 9 : 4);
+          ctx.shadowBlur = isHovered ? 8 : 0;
           ctx.fillStyle = isHovered ? '#fff9ec' : node.isEcho ? `rgba(255, 244, 218, ${alpha})` : `rgba(242, 240, 252, ${alpha})`;
           for (let li = 0; li < lines.length; li++) {
-            ctx.fillText(lines[li], bx + 20, firstLineY + li * lineH + 0.5);
+            ctx.fillText(lines[li], bx + 20, firstLineY + li * lineH + 0.5,boxW-30);
           }
           ctx.shadowBlur = 0;
 
@@ -6024,13 +6225,13 @@
         }
 
         if (mainStarScreen && cosmosVis > 0.25) {
-          const prefix = app.currentSender ? `${app.currentSender} 之愿` : '主愿恒星';
-          const shortW = app.currentWish.length > 22 ? app.currentWish.slice(0, 22) + '…' : app.currentWish;
-          const label = `${prefix} · ${shortW}`;
-          ctx.font = `500 12.5px ${serifFont}`;
-          const lw = ctx.measureText(label).width;
-          const ly = mainStarScreen.sy + 44 * mainStarScreen.scale;
-          if (ly > 90 && ly < app.height - 150) {
+          const prefix=app.currentSender && app.currentSender!=='匿名星旅人'?app.currentSender+' · ':'';
+          const main=skyLayout(prefix+app.currentWish,Math.min(540,app.width-64),14,'500',1);
+          const label=main.lines[0]||'', lw=main.maxLineW;
+          ctx.font=main.font;
+
+          const ly = mainStarScreen.sy + 28 + 40 * mainStarScreen.scale;
+          if (ly > 75 && ly < app.height - (app.height<500?80:140)) {
             ctx.fillStyle = `rgba(12, 8, 24, ${0.72 * cosmosVis})`;
             ctx.strokeStyle = `rgba(232, 196, 124, ${0.42 * cosmosVis})`;
             ctx.lineWidth = 0.85;
@@ -6041,7 +6242,7 @@
 
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             ctx.fillStyle = `rgba(248, 226, 181, ${0.96 * cosmosVis})`;
-            ctx.fillText(label, mainStarScreen.sx, ly + 0.5);
+            ctx.fillText(label, mainStarScreen.sx, ly + 0.5,lw);
           }
         }
 
@@ -6459,7 +6660,7 @@
       function drawTreeTreasures(vp) {
         app.treasureHitRects = [];
         app.hoveredTreasureId = null;
-        if (app.storyPhase !== 'done' || app.realm !== 'tree' || app.morph > 0.16) return;
+        if (app.storyPhase !== 'done' || app.realm !== 'tree' || app.morph > 0.16 || passage?.withWish) return;
         if (document.body.getAttribute('data-wishing') === 'true') return;
 
         const treeVis = (1.0 - app.morph * 6.0) * app.treeReveal;
@@ -6669,7 +6870,10 @@
 
       let lastFrameTime = performance.now();
       function tick(now) {
-        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        if (document.hidden || ((postcardGallery.classList.contains('open') || hostDrawer.classList.contains('open') || archiveDrawer.classList.contains('open')) && !app.warping && app.storyPhase==='done' && now-lastFrameTime<100)) {
+          requestAnimationFrame(tick); return;
+        }
+        const dt = Math.min(0.05, Math.max(0,(now - lastFrameTime) / 1000));
         lastFrameTime = now;
         app.time += dt;
 
@@ -6705,24 +6909,21 @@
           });
         }
 
-        const prevMorph = app.morph;
-        app.morph += (app.targetMorph - app.morph) * Math.min(1, dt * (prefersReducedMotion ? 10 : 2.85));
-        if (Math.abs(app.targetMorph - app.morph) < 0.001) app.morph = app.targetMorph;
+        const wasFlying=Boolean(passage);
+        advancePassage(now);
 
-        const morphDelta = Math.abs(app.morph - prevMorph) / Math.max(dt, 0.001);
-        const targetWarp = prefersReducedMotion ? 0 : Math.min(1.0, Math.sin(app.morph * Math.PI) * 0.82 + morphDelta * 0.25);
-        app.warp += (targetWarp - app.warp) * Math.min(1, dt * 8.5);
-        if (app.warp < 0.004 && targetWarp < 0.004) app.warp = 0;
         app.pulse = Math.max(0, app.pulse - dt * 0.65);
 
-        if (app.autoSpin && !app.isDragging && app.autoSpinPauseTimer <= 0) app.targetYaw += dt * (app.realm === 'tree' ? (app.storyPhase === 'done' ? 0.13 : 0.08) : 0.055);
+        if (app.autoSpin && !app.isDragging && app.autoSpinPauseTimer <= 0) app.targetYaw += dt * between(app.storyPhase === 'done' ? 0.13 : 0.08,0.055,app.morph);
         const camLerp = Math.min(1, dt * 4.2);
         app.yaw += (app.targetYaw - app.yaw) * camLerp;
-        app.pitch += (app.targetPitch - app.pitch) * Math.min(1, dt * 2.4);
-        app.distance += (app.targetDistance - app.distance) * Math.min(1, dt * 2.2);
-        app.fov += (app.targetFov - app.fov) * Math.min(1, dt * 3.8);
-        const desiredCenterY = app.realm === 'cosmos' ? 0.18 : app.targetCenterY;
-        app.camCenterY += (desiredCenterY - app.camCenterY) * Math.min(1, dt * 2.4);
+        if (!wasFlying) {
+          app.pitch += (app.targetPitch - app.pitch) * Math.min(1, dt * 2.4);
+          app.distance += (app.targetDistance - app.distance) * Math.min(1, dt * 2.2);
+          app.fov += (app.targetFov - app.fov) * Math.min(1, dt * 3.8);
+          const desiredCenterY = between(app.targetCenterY,0.18,app.morph);
+          app.camCenterY += (desiredCenterY - app.camCenterY) * Math.min(1, dt * 2.4);
+        }
 
         const targetPal = PALETTES[app.paletteKey];
         const palLerp = Math.min(1, dt * 3.2);
@@ -6738,11 +6939,11 @@
         const portraitMul = aspect < 0.88
           ? Math.min(1.62, Math.max(1.06, 0.94 / Math.max(0.46, aspect)))
           : 1.0;
-        const effectiveDist = app.distance * (app.realm === 'cosmos' ? (1.0 + (portraitMul - 1.0) * 0.45) : portraitMul);
+        const effectiveDist = app.distance * (1 + (portraitMul-1) * (1-.55*slope(app.morph)));
         const proj = mat4Perspective((app.fov * Math.PI) / 180, aspect, 0.1, 80.0);
         const cosP = Math.cos(app.pitch), sinP = Math.sin(app.pitch);
         const eyeX = Math.sin(app.yaw) * cosP * effectiveDist;
-        const eyeY = sinP * effectiveDist + (app.realm === 'tree' ? (app.camCenterY + 0.28) : 0.15);
+        const eyeY = sinP * effectiveDist + between(app.camCenterY + 0.28,0.15,slope(app.morph));
         const eyeZ = Math.cos(app.yaw) * cosP * effectiveDist;
         app.camPos[0] = eyeX; app.camPos[1] = eyeY; app.camPos[2] = eyeZ;
         const centerY = app.camCenterY;
@@ -6760,7 +6961,7 @@
         drawAstrolabeHairlines(app.viewProj);
         drawLanternWalker(dt);
         drawTreeTreasures(app.viewProj);
-        drawWishMeteor(app.viewProj);
+        drawWishMeteor(app.viewProj,dt);
         drawCosmosConstellationAndBlessings(app.viewProj);
         drawRipplesAndShootingStars(dt);
         drawPrologueAndVibe(dt);
@@ -7341,6 +7542,230 @@
         return app.cardBlessings[style] || CARD_DEFAULT_BLESSINGS[style] || BASE_BLESSINGS[0].text;
       }
 
+      // Five companion illustrations. The original collection keeps its own drawing code and text.
+      const BOOK={
+        emerald:{title:'松林初雪',desc:'白狐和我，在树下等你',asset:'woodland',x:0,y:0,ink:'#11453b',paper:'#fcf7e9',red:'#a3372a',
+          line:'明年下第一场雪的时候，记得拍给我看。要是刚好在一起，我们就去踩第一串脚印。'},
+        crimson:{title:'窗边来信',desc:'知更鸟捎来一封平安夜的信',asset:'woodland',x:1,y:0,ink:'#662720',paper:'#fff3df',red:'#92251e',
+          line:'谢谢你每次都肯听我讲那些没头没尾的小事。看到好玩的东西，我还是第一个想发给你。'},
+        aurora:{title:'极光小屋',desc:'湖对岸，有一扇窗还亮着',asset:'woodland',x:0,y:1,ink:'#104852',paper:'#f1f8f2',red:'#216065',
+          line:'真想和你去看一次极光。出发之前，先把今晚各自窗外的天空交换一下吧。'},
+        lantern:{title:'提灯归途',desc:'沿着脚印，走回暖灯下',asset:'woodland',x:1,y:1,ink:'#263c53',paper:'#fdf5e4',red:'#a1331e',
+          line:'要是哪天走累了，就来找我。说说话也好，坐着吃两颗橘子也好。'},
+        cosmos:{title:'星海来鲸',desc:'雪山上空，鲸鱼带着星星游过',asset:'whale',x:0,y:0,ink:'#24396a',paper:'#f8f6f0',red:'#4e417e',
+          line:'等我们都老了，也要记得给对方发消息，说一声「快看，今天的月亮好漂亮」。'}
+      };
+      const bookArt=JSON.parse(byId('book-art').textContent);
+      const bookCache=new Map();
+      const bookModeBtns=document.querySelectorAll('[data-edition]');
+      const previewStatus=byId('preview-status');
+      const originalLabels=new Map(Array.from(postcardStyleBtns,b=>[b.dataset.cardStyle,{
+        desc:b.querySelector('.postcard-style-desc').textContent,
+        color:b.querySelector('.postcard-swatch').style.background
+      }]));
+      let bookMode=false,previewVersion=0,previewUrl='';
+      const bookMessages={};
+      function loadArt(name) {
+        if (bookCache.has(name)) return bookCache.get(name);
+        const task=new Promise((resolve,reject)=>{
+          const img=new Image();
+          img.decoding='async';
+          img.onload=()=>resolve(img);
+          img.onerror=()=>reject(Error('illustration'));
+          img.src=bookArt[name];
+        }).catch(e=>{bookCache.delete(name);throw e;});
+        bookCache.set(name,task);
+        return task;
+      }
+      async function bundledArt(){
+        const result={};
+        await Promise.all(Object.entries(bookArt).map(async([name,src])=>{
+          if(src.startsWith('data:')) {result[name]=src;return;}
+          const res=await fetch(src);
+          if(!res.ok) throw Error('illustration');
+          const blob=await res.blob();
+          if (blob.type!=='image/webp') throw Error('format');
+          result[name]=await new Promise((resolve,reject)=>{
+            const r=new FileReader();
+            r.onload=()=>resolve(r.result);
+            r.onerror=()=>reject(Error('read'));
+            r.readAsDataURL(blob);
+          });
+        }));
+        return result;
+      }
+      function paintStoryCard(canvas,img,style,wish,sender,blessing) {
+        const m=BOOK[style], g=canvas.getContext('2d');
+        const serif='"Kaiti SC","STKaiti","KaiTi","STSong","Songti SC","Noto Serif CJK SC",serif';
+        const gold='#b18a50', cx=600;
+        const from=(relayState.activeGift?.fromName||'').trim();
+        const to=(relayState.activeGift?.toName||'').trim();
+        const who=(sender&&sender!=='匿名星旅人'?sender:to).trim();
+        const width=1000;
+        g.save();
+        g.setTransform(canvas.width/1200,0,0,canvas.height/1600,0,0);
+        g.fillStyle=m.paper;
+        g.fillRect(0,0,1200,1600);
+        g.imageSmoothingEnabled=true;
+        g.imageSmoothingQuality='high';
+        if(m.asset==='woodland') g.drawImage(img,768*m.x+2,512*m.y+2,764,508,42,42,1116,744);
+        else g.drawImage(img,42,42,1116,744);
+        g.strokeStyle='#95704788';g.lineWidth=1.4;g.strokeRect(32,32,1136,1536);
+        g.strokeStyle='#fff1ca8c';g.strokeRect(53,53,1094,722);
+        function line(x,y,x2,y2,color,w=1.8) {
+          g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.strokeStyle=color;g.lineWidth=w;g.stroke();
+        }
+        function write(text,x,y,font,color,align='center',max=width) {
+          g.textAlign=align;g.textBaseline='middle';g.font=font;g.fillStyle=color;g.fillText(text,x,y,max);
+        }
+        function glint(x,y,size,color) {
+          g.fillStyle=color;
+          drawPostcardStar(g,x,y,size,size*.23,4);g.fill();
+        }
+        // A hand-cancelled winter postmark, printed partly over the margin.
+        g.save();g.translate(1020,808);g.rotate(-.19);
+        g.beginPath();g.arc(0,0,108,0,Math.PI*2);g.fillStyle=m.paper;g.fill();
+        g.strokeStyle=m.red;g.lineWidth=3.3;
+        for (const r of [96,87]) {g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.stroke();g.lineWidth=1.5;}
+        for (let i=-1;i<=1;i++) {
+          g.beginPath();g.moveTo(-225,16*i-7);g.bezierCurveTo(-175,-32+16*i,-155,17+16*i,-105,16*i-9);g.lineWidth=2.4;g.stroke();
+        }
+        glint(0,-61,11,m.red);
+        for(const side of [1,-1]) {
+          glint(62*side,-8,6,m.red);
+          for(let j=0;j<3;j++){
+            const y=j*17-41;
+            line(0,y,side*(19+j*8),y+24,m.red,3.7);
+          }
+        }
+        line(0,-38,0,24,m.red,3.7);
+        write('24  DEC',0,51,'bold 22px Georgia,serif',m.red);
+        g.restore();
+        write('Merry Christmas',92,897,'italic 87px Georgia,"Times New Roman",serif',m.red,'left',685);
+        // Balance short lines; reserve a pair of lines for signatures even at maximum input length.
+        function paragraph(text,px,maxW,maxLines) {
+          const chars=Array.from(text.trim().replace(/\s+/g,' '));
+          let lines=[];
+          let font;
+          do {
+            font='400 '+px+'px '+serif;
+            g.font=font;
+            const total=g.measureText(chars.join('')).width;
+            const capacity=Math.max(1,Math.ceil(total/maxW));
+            const limit=Math.min(maxW,total/capacity+px*.92);
+            if(capacity===2) {
+              const breaks=chars.map((c,i)=>/[。！？，]/.test(c)?i+1:0).filter(i=>i>0&&i<chars.length);
+              breaks.sort((a,b)=>Math.abs(a-chars.length/2)-Math.abs(b-chars.length/2));
+              const i=breaks.find(v=>Math.max(g.measureText(chars.slice(0,v).join('')).width,g.measureText(chars.slice(v).join('')).width)<=maxW);
+              if(i){lines=[chars.slice(0,i).join(''),chars.slice(i).join('')];break;}
+            }
+            let row=''; lines=[];
+            for (const ch of chars) {
+              if(row && g.measureText(row+ch).width>limit && !/[。，、！？：；…」”）]/.test(ch)) {
+                if(/[（「“]/.test(row.slice(-1))) {lines.push(row.slice(0,-1));row=row.slice(-1);}
+                else {lines.push(row);row='';}
+              }
+              row+=ch;
+            }
+            if(row) lines.push(row);
+            if(lines.length<=maxLines||px<=28)break;
+            px-=2;
+          } while(true);
+          return {lines,font,px};
+        }
+        const wishBlock=paragraph('「'+wish+'」',53,1000,3);
+        const note=paragraph(blessing,43,965,3);
+        const wishLine=wishBlock.px*1.33,noteLine=note.px*1.42;
+        const space=493-wishLine*wishBlock.lines.length-noteLine*note.lines.length;
+        const air=Math.min(66,Math.max(14,space/4));
+        let y=1207-(wishBlock.lines.length*wishLine+note.lines.length*noteLine+air*2+46)/2;
+        for(const t of wishBlock.lines){write(t,cx,y+wishLine/2,wishBlock.font,m.ink);y+=wishLine;}
+        y+=air+20;
+        const label=who?who+'的心愿':'平安夜的心愿';
+        const tagFont='400 35px '+serif;
+        g.font=tagFont;
+        const span=Math.min(369,g.measureText(label).width/2)+26;
+        line(cx-span-107,y,cx-span-16,y,gold);
+        line(cx+span+16,y,cx+span+107,y,gold);
+        glint(cx-span,y,8,gold);glint(cx+span,y,8,gold);
+        write(label,cx,y,tagFont,m.red,'center',738);
+        y+=air+26;
+        for(const t of note.lines){write(t,cx,y+noteLine/2,note.font,'#362d29');y+=noteLine;}
+        // Tiny fir cutting and red berries by the edition name.
+        g.save();g.translate(89,1504);g.rotate(-.21);
+        line(0,0,92,0,'#406351',3);
+        for(let i=0;i<7;i++) {
+          for(const side of [-1,1])line(14+i*10,0,30+i*10,side*(20-i*2),'#355d48',3.2);
+        }
+        for(const [x,yy] of [[3,-10],[11,6],[17,-8]]) {
+          g.beginPath();g.arc(x,yy,8,0,Math.PI*2);g.fillStyle='#aa3422';g.fill();
+        }
+        g.restore();
+        write(m.title,196,1497,'400 32px '+serif,m.ink,'left',175);
+        const sign=from?'—— '+from:'圣诞快乐，我的朋友';
+        write(sign,1101,1497,'400 39px '+serif,m.red,'right',708);
+        g.restore();
+      }
+      function changeEdition(illustrated) {
+        bookMode=illustrated;
+        postcardGallery.dataset.edition=illustrated?'illustrated':'classic';
+        for (const b of bookModeBtns) b.setAttribute('aria-pressed',String(b.dataset.edition===postcardGallery.dataset.edition));
+        for(const b of postcardStyleBtns) {
+          const k=b.dataset.cardStyle, info=BOOK[k], orig=originalLabels.get(k);
+          b.querySelector('.postcard-style-desc').textContent=illustrated?info.desc:orig.desc;
+          b.querySelector('.postcard-swatch').style.background=illustrated?
+            'url("'+bookArt[info.asset]+'") '+(info.x*100)+'% '+(info.y*100)+'% / '+(info.asset==='woodland'?'200% 200%':'cover'):orig.color;
+        }
+      }
+      for(const b of bookModeBtns) b.addEventListener('click',()=>{
+        changeEdition(b.dataset.edition==='illustrated');
+        updatePostcardGalleryUI();
+      });
+      byId('retry-card').addEventListener('click',updatePostcardGalleryUI);
+      function revealCardSelection(){
+        const list=byId('postcard-style-list');
+        const sel=list.querySelector('[aria-pressed=true]');
+        if(sel && list.scrollWidth>list.clientWidth) {
+          const a=sel.getBoundingClientRect(),b=list.getBoundingClientRect();
+          list.scrollLeft+=a.left-b.left+(a.width-b.width)/2;
+        }
+      }
+      window.addEventListener('resize',()=>{if(postcardGallery.classList.contains('open')) requestAnimationFrame(revealCardSelection);});
+      async function refreshCardPreview(){
+        const version=++previewVersion,style=app.activeCardStyle;
+        const wish=app.activeCardWish||app.currentWish,sender=app.activeCardSender||app.currentSender;
+        const message=bookMode?(bookMessages[style]||BOOK[style].line):getCardBlessing(style);
+        app.activeCardBlessing=message;
+        btnDownloadPostcard.disabled=true;
+        previewStatus.hidden=true;
+        if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl='';}
+        postcardSaveImg.removeAttribute('src');
+        const canvas=postcardPreviewCanvas;
+        try {
+          if(bookMode){
+            byId('retry-card').hidden=true;
+            byId('preview-message').textContent='正在展开画页…';
+            previewStatus.hidden=false;
+            const art=await loadArt(BOOK[style].asset);
+            if(version!==previewVersion) return;
+            paintStoryCard(canvas,art,style,wish,sender,message);
+            previewStatus.hidden=true;
+          } else renderPostcardToCanvas(canvas,style,wish,message,sender);
+          const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+          if(version!==previewVersion) return;
+          if(!blob) throw Error('png');
+          previewUrl=URL.createObjectURL(blob);
+          postcardSaveImg.src=previewUrl;
+          postcardSaveImg.alt=(bookMode?BOOK:POSTCARD_META)[style].title+'。'+wish+'。'+message;
+          btnDownloadPostcard.disabled=false;
+        } catch(_) {
+          if(version!==previewVersion) return;
+          byId('preview-message').textContent='画页暂时没有展开';
+          byId('retry-card').hidden=false;
+          previewStatus.hidden=false;
+        }
+      }
+
       function updatePostcardGalleryUI() {
         const isHost = app.mode === 'host';
         postcardStyleBtns.forEach((btn) => {
@@ -7349,29 +7774,19 @@
           btn.classList.toggle('locked', !unlocked);
           btn.setAttribute('aria-pressed', String(style === app.activeCardStyle));
           const nameEl = btn.querySelector('.postcard-style-name');
-          const meta = POSTCARD_META[style];
+          const meta = (bookMode?BOOK:POSTCARD_META)[style];
           if (nameEl && meta) {
-            nameEl.textContent = unlocked ? meta.title : `${meta.title}（藏在树间）`;
+            btn.setAttribute('aria-label',meta.title+(unlocked?'':'，藏在树间'));
+            nameEl.textContent = unlocked || bookMode ? meta.title : `${meta.title}（藏在树间）`;
           }
         });
-        if (postcardPreviewCanvas) {
-          const currentBlessing = getCardBlessing(app.activeCardStyle);
-          app.activeCardBlessing = currentBlessing;
-          renderPostcardToCanvas(
-            postcardPreviewCanvas,
-            app.activeCardStyle,
-            app.activeCardWish || app.currentWish,
-            currentBlessing,
-            app.activeCardSender || app.currentSender
-          );
-          if (postcardSaveImg) {
-            try { postcardSaveImg.src = postcardPreviewCanvas.toDataURL('image/png'); } catch (_) {}
-          }
-        }
+        requestAnimationFrame(revealCardSelection);
+        refreshCardPreview();
       }
 
       function openPostcardGallery(preferredStyle = null, customBlessing = null, customWish = null, customSender = null) {
         if (!app.cardBlessings) app.cardBlessings = { ...CARD_DEFAULT_BLESSINGS };
+        changeEdition(false);
         if (preferredStyle && POSTCARD_META[preferredStyle]) {
           app.unlockedCards.add(preferredStyle);
           app.activeCardStyle = preferredStyle;
@@ -7387,6 +7802,7 @@
         app.activeCardSender = customSender || app.currentSender;
         if (customBlessing) {
           app.cardBlessings[app.activeCardStyle] = customBlessing;
+          bookMessages[app.activeCardStyle]=customBlessing;
         }
         app.activeCardBlessing = getCardBlessing(app.activeCardStyle);
 
@@ -7398,20 +7814,11 @@
       }
 
       function downloadActivePostcard() {
-        const c = document.createElement('canvas');
-        c.width = 1200; c.height = 1600;
-        renderPostcardToCanvas(
-          c,
-          app.activeCardStyle,
-          app.activeCardWish || app.currentWish,
-          getCardBlessing(app.activeCardStyle),
-          app.activeCardSender || app.currentSender
-        );
-        const a = document.createElement('a');
-        a.href = c.toDataURL('image/png');
-        a.download = `christmas-postcard-${app.activeCardStyle}-${Date.now()}.png`;
+        if(!previewUrl||btnDownloadPostcard.disabled) return;
+        const a=document.createElement('a');
+        a.href=previewUrl;
+        a.download='christmas-postcard-'+(bookMode?'illustrated-':'')+app.activeCardStyle+'-'+Date.now()+'.png';
         a.click();
-        showToast(`已高清珍藏 ${POSTCARD_META[app.activeCardStyle]?.title || '圣诞明信片'}`);
       }
 
       function exportPostcard(customBlessing = null, customWish = null, customSender = null) {
@@ -7424,7 +7831,7 @@
         inboxWishList.innerHTML = '';
 
         if (!receivedWishes.length) {
-          inboxWishList.innerHTML = '<li class="empty-note">尚未收到好友的心愿。切换到右侧「定制赠礼链接」生成专属链接发给 TA，对方许下愿望后就会立刻点亮在这里。</li>';
+          inboxWishList.innerHTML = '<li class="empty-note">这里还没有心愿。朋友寄出后，这一页会自动更新。</li>';
           return;
         }
 
@@ -7486,91 +7893,51 @@
       let lastGeneratedAdminUrl = '';
 
       async function generateGiftLink() {
-        const fromName = hostFromNameInput.value.trim() || '冬至星主';
-        const greeting = hostGreetingInput.value.trim() || '今夜星辰低垂，我为你留了一棵会发光的树。写下你的心愿吧，它会顺着星轨悄悄飞来我这里。';
-        const enableCloud = hostEnableCloudInput.checked;
-        const webhookUrl = hostWebhookInput.value.trim();
-
-        hostConfig.fromName = fromName;
-        hostConfig.greeting = greeting;
-        hostConfig.enableCloud = enableCloud;
-        hostConfig.webhookUrl = webhookUrl;
-        if (!hostConfig.cloudTopic) hostConfig.cloudTopic = 'solstice-' + randomToken(14);
-
-        const baseUrl = location.origin && location.origin !== 'null'
-          ? (location.origin + location.pathname)
-          : (location.href.split('#')[0].split('?')[0]);
-
-        if (relayState.serverOnline) {
-          try {
-            const res = await fetch('/api/boxes', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                boxId: hostConfig.boxId,
-                hostKey: hostConfig.hostKey,
-                fromName,
-                greeting,
-                palette: app.paletteKey,
-                allowPublicSky: false
-              })
-            });
-            if (res.ok) {
-              const data = await res.json();
-              if (data.ok) {
-                hostConfig.boxId = data.boxId;
-                hostConfig.hostKey = data.hostKey;
-              }
-            }
-          } catch (_) {}
-        }
-
-        saveHostConfig();
-        updateChannelStatusUI();
-        connectRealtimeStreams();
-
-        if (relayState.serverOnline && hostConfig.boxId) {
-          const shareParams = new URLSearchParams({ box: hostConfig.boxId });
-          if (enableCloud) shareParams.set('cloud', hostConfig.cloudTopic);
-          lastGeneratedShareUrl = `${baseUrl}?${shareParams.toString()}`;
-
-          const adminParams = new URLSearchParams({ box: hostConfig.boxId, admin: hostConfig.hostKey });
-          if (enableCloud) adminParams.set('cloud', hostConfig.cloudTopic);
-          lastGeneratedAdminUrl = `${baseUrl}?${adminParams.toString()}`;
-          shareModeTag.textContent = enableCloud ? '全栈实时 + 云端双通道' : '全栈实时通道';
-        } else {
-          // Pure static portable mode (works on GitHub Pages / Vercel / Cloudflare Pages / local file)
-          const giftPayload = {
-            fromName,
-            greeting,
-            palette: app.paletteKey,
-            cloudTopic: enableCloud ? hostConfig.cloudTopic : '',
-            webhookUrl
-          };
-          lastGeneratedShareUrl = `${baseUrl}#gift=${encodePayload(giftPayload)}`;
-          lastGeneratedAdminUrl = `${baseUrl}?box=static&admin=cloud&cloud=${encodeURIComponent(hostConfig.cloudTopic)}`;
-          shareModeTag.textContent = enableCloud ? '免后端云端星盒通道' : '离线回信模式';
-        }
-
-        shareUrlPreview.textContent = lastGeneratedShareUrl;
-        shareOutputBox.style.display = 'flex';
-        showToast('专属朋友礼赠链接已生成，复制发给 TA 即可');
+        const fromName=hostFromNameInput.value.trim()||DEFAULT_GIFT_FROM;
+        const toName=hostToNameInput.value.trim();
+        const greeting=hostGreetingInput.value.trim()||DEFAULT_GIFT_GREETING;
+        const enableCloud=hostEnableCloudInput.checked;
+        btnGenerateGift.disabled=true;
+        shareOutputBox.style.display='none';
+        try {
+          const a=enableCloud ? await openMailbox() : null;
+          hostConfig={fromName,toName,greeting,enableCloud};
+          saveHostConfig();
+          const giftPayload={toName,fromName,greeting,palette:app.paletteKey,mailVersion:1,mail:a?.dest||null};
+          lastGeneratedShareUrl=new URL('index.html',location.href).href+'#gift='+encodePayload(giftPayload);
+          lastGeneratedAdminUrl=a?privateLink(a):'';
+          shareModeTag.textContent=a?'自动收愿':'仅本机保存';
+          shareUrlPreview.textContent=lastGeneratedShareUrl;
+          btnCopyAdminUrl.hidden=!a;
+          byId('share-tip-text').textContent=a?(storageOK?
+            '只把赠礼链接发给朋友。私用收件链接可在其他设备打开，请自己保管。':
+            '这台设备无法保存密钥，请先单独保存私用收件链接。'):'朋友的心愿只会保存在对方设备上。';
+          shareOutputBox.style.display='flex';
+          shareOutputBox.scrollIntoView({block:'nearest'});
+          showToast('赠礼链接已生成');
+        } catch (_) { showToast(mailboxError||'无法生成安全的收件链接，请检查浏览器后重试'); }
+        finally { btnGenerateGift.disabled=false; }
+      }
+      byId('backup-inbox').addEventListener('click',async()=>{
+        if(!activeMailbox) return showToast(mailboxError||'请稍候，正在打开收件箱');
+        const ok=await copyToClipboard(privateLink(activeMailbox));
+        showToast(ok?'已复制私用收件链接，请勿转发':'复制失败，请允许浏览器使用剪贴板');
+      });
+      for (const input of [hostFromNameInput,hostToNameInput,hostGreetingInput,hostEnableCloudInput]) {
+        input.addEventListener('input',()=>{shareOutputBox.style.display='none';});
       }
 
-      function downloadStandaloneGiftHtml(deviceType = 'desktop') {
+      async function downloadStandaloneGiftHtml(deviceType = 'desktop') {
         const isMobile = deviceType === 'mobile';
         const toName = (hostToNameInput ? hostToNameInput.value.trim() : '');
         const fromName = hostFromNameInput.value.trim() || DEFAULT_GIFT_FROM;
         const greeting = hostGreetingInput.value.trim() || DEFAULT_GIFT_GREETING;
         const enableCloud = !app.isOffline && hostEnableCloudInput.checked;
-        const webhookUrl = app.isOffline ? '' : hostWebhookInput.value.trim();
 
         hostConfig.toName = toName;
         hostConfig.fromName = fromName;
         hostConfig.greeting = greeting;
         hostConfig.enableCloud = enableCloud;
-        hostConfig.webhookUrl = webhookUrl;
-        if (!hostConfig.cloudTopic) hostConfig.cloudTopic = 'solstice-' + randomToken(14);
         saveHostConfig();
 
         const payload = {
@@ -7588,7 +7955,13 @@
         const safeJson = JSON.stringify(payload).replace(/</g, '\\u003c');
 
         // Clone clean pristine HTML document and inject prepacked gift payload
-        const docClone = document.documentElement.cloneNode(true);
+        const docClone = cleanTemplate.cloneNode(true);
+        try {
+          docClone.querySelector('#book-art').textContent=JSON.stringify(await bundledArt());
+        } catch(_) {
+          showToast('插图暂时未能下载，请联网后重试。');
+          return;
+        }
         const titleEl = docClone.querySelector('title');
         if (titleEl) {
           const toTag = toName ? ` · 致${toName}` : '';
@@ -7633,7 +8006,7 @@
 
       function openGiftCustomizerDrawer() {
         closeAllOverlays();
-        const src = relayState.activeGift || INITIAL_PREPACKED_GIFT || hostConfig;
+        const src = relayState.activeGift || hostConfig || INITIAL_PREPACKED_GIFT;
         if (hostToNameInput) hostToNameInput.value = src.toName || '';
         hostFromNameInput.value = src.fromName || DEFAULT_GIFT_FROM;
         hostGreetingInput.value = src.greeting || DEFAULT_GIFT_GREETING;
@@ -7646,6 +8019,7 @@
           switchHostTab('studio');
         } else {
           setExperienceMode('host');
+          deliveryTarget=null;
           if (hostDrawerTitle) hostDrawerTitle.textContent = '星主赠予与收愿台';
           syncHostInbox(false);
           connectRealtimeStreams();
@@ -7880,7 +8254,7 @@
       overlayCanvas.addEventListener('pointerleave', () => { app.mouseX = -9999; app.mouseY = -9999; app.hoveredBlessingId = null; });
       overlayCanvas.addEventListener('wheel', (e) => {
         e.preventDefault();
-        if (app.storyPhase !== 'done') return;
+        if (app.storyPhase !== 'done'||app.warping) return;
         const minD = app.realm === 'cosmos' ? 3.2 : 5.5, maxD = app.realm === 'cosmos' ? 10.5 : 13.5;
         app.targetDistance = Math.max(minD, Math.min(maxD, app.targetDistance + e.deltaY * 0.0045));
       }, { passive: false });
@@ -7903,10 +8277,14 @@
           const id = btn.getAttribute('data-treasure-id');
           const treasure = TREE_TREASURES.find((t) => t.id === id);
           if (!treasure) return;
+          if (treasure.type==='apple' && !app.foundTreasures.has(id)) {
+            discoverTreasure(treasure,app.width/2,app.height*0.65);
+            return;
+          }
           if (app.foundTreasures.has(id)) {
             audio.playChime(0.55, 6);
             if (treasure.type === 'apple') {
-              if (appleVesselCaption) appleVesselCaption.textContent = '捧起红宝石平安果 · 把今冬最想说的心愿轻轻装进去吧';
+              if (appleVesselCaption) appleVesselCaption.textContent = '把今冬最想说的话，装进这颗平安果';
               setWishingState(true);
             } else {
               openPostcardGallery(treasure.style);
@@ -7949,6 +8327,14 @@
       });
 
       btnShuffleCardBlessing.addEventListener('click', () => {
+        if(bookMode) {
+          const style=app.activeCardStyle;
+          const pool=[BOOK[style].line,...BASE_BLESSINGS.map(o=>o.text)].filter(t=>t!==app.activeCardBlessing);
+          bookMessages[style]=pool[Math.floor(Math.random()*pool.length)];
+          audio.playChime(.48,8);
+          refreshCardPreview();
+          return;
+        }
         if (!app.cardBlessings) app.cardBlessings = { ...CARD_DEFAULT_BLESSINGS };
         const usedSet = new Set(Object.values(app.cardBlessings));
         let pool = BASE_BLESSINGS.filter((b) => !usedSet.has(b.text));
@@ -8052,7 +8438,7 @@
         }
       });
 
-      tabInbox.addEventListener('click', () => switchHostTab('inbox'));
+      tabInbox.addEventListener('click', () => { switchHostTab('inbox'); syncHostInbox(false); });
       tabStudio.addEventListener('click', () => switchHostTab('studio'));
       btnSyncInbox.addEventListener('click', () => syncHostInbox(true));
       btnGenerateGift.addEventListener('click', generateGiftLink);
@@ -8074,6 +8460,8 @@
         };
         applyRecipientGiftMode(relayState.activeGift);
         setExperienceMode('gift');
+        deliveryTarget=null;
+        updateDeliveryInfo();
         startPrologueJourney();
         showToast('已套用你的专属署名与寄语，正在从雪夜序幕重播 ✦');
       });
@@ -8087,7 +8475,7 @@
       btnCopyAdminUrl.addEventListener('click', async () => {
         if (!lastGeneratedAdminUrl) return;
         const ok = await copyToClipboard(lastGeneratedAdminUrl);
-        showToast(ok ? '星主管理秘钥链已复制（请仅自己保存，用于跨设备查看收到的愿望）' : '复制失败，请稍后重试');
+        showToast(ok ? '已复制私用收件链接，请勿转发' : '复制失败，请稍后重试');
       });
 
       btnExportInboxJson.addEventListener('click', () => {
@@ -8136,7 +8524,7 @@
         const tag = document.activeElement?.tagName;
         const typing = tag === 'INPUT' || tag === 'TEXTAREA';
         if (e.key === 'Escape') { closeAllOverlays(); return; }
-        if (typing) return;
+        if (typing || tag==='SELECT'||tag==='BUTTON' && (e.key===' '||e.key==='Enter')) return;
         if (e.key === 'ArrowLeft') app.targetYaw -= 0.25;
         else if (e.key === 'ArrowRight') app.targetYaw += 0.25;
         else if (e.key === 'ArrowUp') app.targetPitch = Math.max(-0.75, app.targetPitch - 0.14);
@@ -8147,7 +8535,10 @@
       function handleResize() {
         app.width = window.innerWidth; app.height = window.innerHeight;
         app.dpr = Math.min(window.devicePixelRatio || 1, 2);
-        glEngine.resize(app.width, app.height, app.dpr);
+        // Separate WebGL fill budget from crisp UI text on high-DPI displays.
+        const maxPixels=app.width<700?1150000:2150000;
+        app.renderDpr=Math.min(app.dpr,Math.sqrt(maxPixels/Math.max(1,app.width*app.height)));
+        glEngine.resize(app.width, app.height, app.renderDpr);
         overlayCanvas.width = Math.floor(app.width * app.dpr);
         overlayCanvas.height = Math.floor(app.height * app.dpr);
       }
@@ -8160,6 +8551,7 @@
       renderInboxList();
       setActiveWishDisplay(app.currentWish, app.currentSender);
       detectServerAndConnect();
+      if (window.requestIdleCallback) requestIdleCallback(warmSkyFonts,{timeout:350}); else setTimeout(warmSkyFonts,120);
       requestAnimationFrame(tick);
     })();
   </script>
