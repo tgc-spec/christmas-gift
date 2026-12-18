@@ -5311,7 +5311,7 @@
         unreadBadge.classList.toggle('visible', relayState.unreadCount > 0);
       }
 
-      const MAIL_RELAY_BASE='https://ntfy.sh/solstice-sealed-v1-';
+      const MAIL_RELAY_BASE='https://textdb.dev/api/data/solstice_v1_';
       const TREE_OWNER={"pub":"BKtHIC_OqleeO49T-yJPN3S4e-Ed_Ej61CMkes9cjip7mWa2KhF0IF5dKLoZKNB0TtxeoozJ3VLll3Xvo9bFoQU","box":"jqfoGm0oKsD7rZaLyWc4Dd7KZtXgwSE4Ex-zyNt08UA"};
       const MAIL_KEY='christmas-gift.mail-key.v1';
       const byId=id=>document.getElementById(id);
@@ -5329,46 +5329,60 @@
         return new URL('index.html',location.href).href+'?host=1#inbox='+encodePayload(account.secret);
       }
       function mailTopicUrl(box) {
-        return MAIL_RELAY_BASE + String(box || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32);
+        return MAIL_RELAY_BASE + String(box || '').replace(/[^a-zA-Z0-9]/g, '').slice(0, 28);
+      }
+      async function readSealedList(box, signal) {
+        const r=await fetch(mailTopicUrl(box),{
+          method:'GET',mode:'cors',credentials:'omit',
+          referrerPolicy:'no-referrer',signal,cache:'no-store'
+        });
+        if (!r.ok) return [];
+        const txt=(await r.text()).trim();
+        if (!txt) return [];
+        try {
+          const arr=JSON.parse(txt);
+          return Array.isArray(arr) ? arr : [];
+        } catch (_) { return []; }
       }
       async function postMail(path, data) {
         const ctrl=new AbortController();
         const timeout=setTimeout(()=>ctrl.abort(),12000);
         try {
           if (path==='drop') {
+            const list=await readSealedList(data.box, ctrl.signal);
+            if (!list.some((x)=>x && x.id===data.id)) {
+              list.push({
+                seq: list.length + 1,
+                id: data.id,
+                epk: data.epk,
+                iv: data.iv,
+                ct: data.ct,
+                received: Date.now()
+              });
+              if (list.length > 300) list.splice(0, list.length - 300);
+            }
             const r=await fetch(mailTopicUrl(data.box),{
               method:'POST',mode:'cors',credentials:'omit',
               referrerPolicy:'no-referrer',signal:ctrl.signal,keepalive:true,
-              body:JSON.stringify(data)
+              headers:{'Content-Type':'text/plain;charset=UTF-8'},
+              body:JSON.stringify(list)
             });
             if(!r.ok) throw Error(String(r.status));
             return {ok:true,id:data.id};
           }
           if (path==='read') {
-            const r=await fetch(mailTopicUrl(data.box)+'/json?poll=1&since=all',{
-              method:'GET',mode:'cors',credentials:'omit',
-              referrerPolicy:'no-referrer',signal:ctrl.signal,cache:'no-store'
-            });
-            if(!r.ok) throw Error(String(r.status));
-            const text=await r.text();
-            const rows=[];
-            let seq=0;
-            for (const line of text.split('\n')) {
-              const clean=line.trim();
-              if (!clean) continue;
-              try {
-                const evt=JSON.parse(clean);
-                if (evt && evt.event==='message' && evt.message) {
-                  const env=JSON.parse(evt.message);
-                  if (env && env.id && env.epk && env.iv && env.ct) {
-                    seq++;
-                    if (seq > (data.after || 0)) {
-                      rows.push({seq,id:env.id,epk:env.epk,iv:env.iv,ct:env.ct,received:(evt.time||Math.floor(Date.now()/1000))*1000});
-                    }
-                  }
-                }
-              } catch (_) {}
-            }
+            const list=await readSealedList(data.box, ctrl.signal);
+            const after=data.after || 0;
+            const rows=list
+              .map((env, idx) => ({
+                seq: Number.isSafeInteger(env?.seq) ? env.seq : (idx + 1),
+                id: env?.id,
+                epk: env?.epk,
+                iv: env?.iv,
+                ct: env?.ct,
+                received: env?.received || Date.now()
+              }))
+              .filter((row) => row.id && row.epk && row.iv && row.ct && row.seq > after);
             return {ok:true,rows,more:false};
           }
           throw Error('unknown path');
