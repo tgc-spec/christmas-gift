@@ -5491,18 +5491,17 @@
       });
       async function deliver(w, dest) {
         if (!dest || w.box!==dest.box || sending.has(w.id) || w.sent) return;
-        const report=(state,text)=>{if (w===currentDelivery) displayReceipt(state,text);};
         sending.add(w.id);
-        report('waiting','正在寄出心愿…');
+        receipt.hidden=true;
         try {
           const envelope=await SealedMail.seal(dest,w);
           const ack=await postMail('drop',envelope);
           if(ack.id!==w.id) throw Error('missing receipt');
           w.pending=false; w.sent=true;
           saveKeepsakes();
-          report('ok','心愿已送达对方的收件箱');
+          receipt.hidden=true;
         } catch(err) {
-          report('warn',err.message==='429'?'投递较频繁，请稍后重试':'尚未确认送达，请重试');
+          // Quietly keep pending for automatic background retry without breaking gift immersion
         } finally {
           sending.delete(w.id);
           updateDeliveryInfo();
