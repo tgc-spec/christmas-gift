@@ -7829,17 +7829,17 @@
       }
 
       function updatePostcardGalleryUI() {
-        const isHost = app.mode === 'host';
         postcardStyleBtns.forEach((btn) => {
           const style = btn.getAttribute('data-card-style');
-          const unlocked = isHost || app.unlockedCards.has(style);
+          const unlocked = app.unlockedCards.has(style) || style === app.activeCardStyle;
+          btn.style.display = unlocked ? '' : 'none';
           btn.classList.toggle('locked', !unlocked);
           btn.setAttribute('aria-pressed', String(style === app.activeCardStyle));
           const nameEl = btn.querySelector('.postcard-style-name');
           const meta = (bookMode?BOOK:POSTCARD_META)[style];
           if (nameEl && meta) {
-            btn.setAttribute('aria-label',meta.title+(unlocked?'':'，藏在树间'));
-            nameEl.textContent = unlocked || bookMode ? meta.title : `${meta.title}（藏在树间）`;
+            btn.setAttribute('aria-label', meta.title);
+            nameEl.textContent = meta.title;
           }
         });
         requestAnimationFrame(revealCardSelection);
