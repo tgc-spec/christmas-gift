@@ -2195,10 +2195,10 @@
     }
   </style>
 </head>
-<body data-mode="gift" data-story="intro" data-realm="tree" data-palette="fir" data-warping="false" data-wishing="false" data-has-wished="false">
+<body data-mode="gift" data-story="intro" data-realm="tree" data-palette="frost" data-warping="false" data-wishing="false" data-has-wished="false">
   <!-- Optional pre-packed gift payload injected when exporting a standalone gift HTML for friends -->
   <script id="book-art" type="application/json">{"woodland":"./cards/woodland.webp","whale":"./cards/whale.webp"}</script>
-  <script id="prepacked-gift-data" type="application/json">{"toName":"","fromName":"一直惦记你的老朋友","title":"送你一棵藏着秘密的冬夜圣诞树","greeting":"平安夜又下雪了。平时很少一本正经地对你说谢谢，只好把这一年没说出口的偏爱、一颗装满祝愿的红宝石平安果，和几张手绘明信片，统统藏进了这棵圣诞树的枝叶里。愿你在寒冬里永远有热茶、有归处、有人毫无保留地偏爱你。","palette":"fir","cloudTopic":"","webhookUrl":"","giftId":"solstice-v5","offline":false}</script>
+  <script id="prepacked-gift-data" type="application/json">{"toName":"屏幕前的有缘人","fromName":"一个送你圣诞树的陌生人","title":"送你一棵藏着秘密的冬夜圣诞树","greeting":"平安夜又下雪了。虽然我们素未谋面，但你能刷到这里、拆开这只礼盒，本身就是这个冬天最温柔的巧合。这一年你一定也悄悄扛过了很多累的时候吧？我把一棵藏着秘密的圣诞树、几张手绘明信片，还有一颗装满祝福的红宝石平安果留给了你。今晚什么都别想，去树下找一颗属于你的平安果，许个愿吧——愿你岁岁常欢愉，万事皆胜意，圣诞快乐！","palette":"frost","cloudTopic":"","webhookUrl":"","giftId":"solstice-v5","offline":false}</script>
   <div id="stage">
     <div class="aurora-veil" aria-hidden="true"></div>
     <canvas id="gl-canvas" class="stage-layer" aria-hidden="true"></canvas>
@@ -4568,11 +4568,11 @@
       } catch (_) {}
       function saveKeepsakes() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(keepsakes)); } catch (_) {} }
 
-      const DEFAULT_GIFT_FROM = '一直惦记你的老朋友';
-      const DEFAULT_GIFT_GREETING = '平安夜又下雪了。平时很少一本正经地对你说谢谢，只好把这一年没说出口的偏爱、一颗装满祝愿的红宝石平安果，和几张手绘明信片，统统藏进了这棵圣诞树的枝叶里。愿你在寒冬里永远有热茶、有归处、有人毫无保留地偏爱你。';
+      const DEFAULT_GIFT_FROM = '一个送你圣诞树的陌生人';
+      const DEFAULT_GIFT_GREETING = '平安夜又下雪了。虽然我们素未谋面，但你能刷到这里、拆开这只礼盒，本身就是这个冬天最温柔的巧合。这一年你一定也悄悄扛过了很多累的时候吧？我把一棵藏着秘密的圣诞树、几张手绘明信片，还有一颗装满祝福的红宝石平安果留给了你。今晚什么都别想，去树下找一颗属于你的平安果，许个愿吧——愿你岁岁常欢愉，万事皆胜意，圣诞快乐！';
 
       let hostConfig = {
-        toName: '',
+        toName: '屏幕前的有缘人',
         fromName: DEFAULT_GIFT_FROM,
         greeting: DEFAULT_GIFT_GREETING,
         enableCloud: true
@@ -4778,7 +4778,7 @@
         time: 0, realm: 'tree', morph: 0, targetMorph: 0, warp: 0, pulse: 0, warping: false,
         yaw: 0.56, pitch: 0.22, distance: 7.4, targetYaw: 0.56, targetPitch: 0.22, targetDistance: 7.4,
         fov: 44, targetFov: 44, autoSpin: !prefersReducedMotion,
-        paletteKey: 'fir', paletteBlend: clonePalette(PALETTES.fir),
+        paletteKey: 'frost', paletteBlend: clonePalette(PALETTES.frost),
         camPos: new Float32Array([0, 0, 7.4]),
         isDragging: false, dragMoved: false, lastPointerX: 0, lastPointerY: 0,
         pointerNDC: [0, 0], pointer3D: new Float32Array([0, 0, 0]), pointerStrength: 0, targetPointerStrength: 0,
@@ -5314,7 +5314,7 @@
       const RELAY_CN_URL='https://1416489071-b3ctjwytqz.ap-guangzhou.tencentscf.com';
       const SB_URL='https://zwukqnfnozyxemnmlpue.supabase.co/rest/v1/sealed_wishes';
       const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3dWtxbmZub3p5eGVtbm1scHVlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1NzI2MDksImV4cCI6MjExMzE0ODYwOX0.wH8TIJNoh3ADJWzVZYlbUiWrJ1cP0f5oIgLyTc-HLIs';
-      const TREE_OWNER={"pub":"BKtHIC_OqleeO49T-yJPN3S4e-Ed_Ej61CMkes9cjip7mWa2KhF0IF5dKLoZKNB0TtxeoozJ3VLll3Xvo9bFoQU","box":"jqfoGm0oKsD7rZaLyWc4Dd7KZtXgwSE4Ex-zyNt08UA"};
+      const TREE_OWNER={"pub":"BIIeYp0ugkbYjBH8OyxdS31UwB3vu_IPxmYxAbfwWhmQ67kgX7nNVIGJvZHMOOXAN6lQZZluX19gymVh4Fj9UFk","box":"ALSDGpylFsM3U0a5StvZjSY3FVHx-299BDmHXXbaKBc"};
       const MAIL_KEY='christmas-gift.mail-key.v1';
       const byId=id=>document.getElementById(id);
       let activeMailbox=null, mailboxOpening=null, mailboxError='', storageOK=true, lastCursor=0;
